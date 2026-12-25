@@ -4,7 +4,19 @@
 
 Built with **C#**, **ASP.NET Core Razor Pages**, **ADO.NET**, and **Microsoft SQL Server**.
 
-![NEXORA MALL Dashboard](Docs/03_Application_Reference_Dark_Mode/Presentation_Ready_Dark/02_Admin_Dashboard_DARK.jpg)
+## Dashboard Preview
+
+<p align="center">
+  <img src="assets/admin-dashboard.jpg" alt="NEXORA MALL Administrator Dashboard" width="900">
+</p>
+
+<p align="center"><strong>Administrator Dashboard</strong></p>
+
+<p align="center">
+  <img src="assets/tenant-dashboard.jpg" alt="NEXORA MALL Tenant Dashboard" width="900">
+</p>
+
+<p align="center"><strong>Tenant Dashboard</strong></p>
 
 ## Overview
 
