@@ -1,0 +1,283 @@
+@page
+@model Mall_Mangement_System.Pages.Admin.MallUnitsModel
+
+@{
+    ViewData["Title"] = "Floors & Units";
+}
+
+<div class="page-header">
+    <div>
+        <span class="page-kicker">MALL OPERATIONS</span>
+        <h1>Floors & Commercial Units</h1>
+        <p>Manage mall floors, commercial units, rental values and availability.</p>
+    </div>
+    <div class="page-actions">
+        <button class="btn" type="button" data-print>Print Directory</button>
+        <button class="btn" type="button" data-toggle-panel="floorFormPanel">＋ Add Floor</button>
+        <button class="btn btn-primary" type="button" data-toggle-panel="unitFormPanel" disabled="@(Model.Floors.Count == 0)">＋ Add Unit</button>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] is string success)
+{
+    <div class="demo-banner" style="margin-bottom:18px;">
+        <span class="demo-banner-icon">✓</span>
+        <span>@success</span>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] is string error)
+{
+    <div class="demo-banner" style="margin-bottom:18px;">
+        <span class="demo-banner-icon">!</span>
+        <span>@error</span>
+    </div>
+}
+
+<div class="demo-banner">
+    <span class="demo-banner-icon">i</span>
+    <span><strong>Live database:</strong> Floor and unit changes are saved directly to SQL Server.</span>
+</div>
+
+<section class="panel" id="floorFormPanel" style="margin-bottom:18px;" hidden="@(!Model.ShowFloorForm)">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">FLOOR MANAGEMENT</span>
+            <h2>@(Model.FloorInput.FloorId > 0 ? "Edit Floor" : "Add New Floor")</h2>
+        </div>
+    </div>
+
+    <form method="post" asp-page-handler="@(Model.FloorInput.FloorId > 0 ? "UpdateFloor" : "AddFloor")">
+        <input type="hidden" asp-for="FloorInput.FloorId" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="form-grid">
+            <div class="form-field">
+                <label asp-for="FloorInput.FloorName">Floor Name</label>
+                <input asp-for="FloorInput.FloorName" maxlength="50" required />
+                <span asp-validation-for="FloorInput.FloorName" class="text-danger"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="FloorInput.FloorNumber">Floor Number</label>
+                <input asp-for="FloorInput.FloorNumber" type="number" min="-10" max="100" required />
+                <span asp-validation-for="FloorInput.FloorNumber" class="text-danger"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="FloorInput.Zone">Zone / Description</label>
+                <input asp-for="FloorInput.Zone" maxlength="50" />
+                <span asp-validation-for="FloorInput.Zone" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-actions" style="margin-top:18px;">
+            <button type="submit" class="btn btn-primary">Save Floor</button>
+            <button type="button" class="btn" data-toggle-panel="floorFormPanel">Cancel</button>
+        </div>
+    </form>
+</section>
+
+<section class="panel" id="unitFormPanel" style="margin-bottom:18px;" hidden="@(!Model.ShowUnitForm)">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">UNIT MANAGEMENT</span>
+            <h2>@(Model.UnitInput.UnitId > 0 ? "Edit Unit" : "Add New Unit")</h2>
+        </div>
+    </div>
+
+    <form method="post" asp-page-handler="@(Model.UnitInput.UnitId > 0 ? "UpdateUnit" : "AddUnit")">
+        <input type="hidden" asp-for="UnitInput.UnitId" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="form-grid">
+            <div class="form-field">
+                <label asp-for="UnitInput.UnitNumber">Unit Number</label>
+                <input asp-for="UnitInput.UnitNumber" maxlength="15" required />
+                <span asp-validation-for="UnitInput.UnitNumber" class="text-danger"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="UnitInput.UnitType">Unit Type</label>
+                <input asp-for="UnitInput.UnitType" maxlength="50" required />
+                <span asp-validation-for="UnitInput.UnitType" class="text-danger"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="UnitInput.FloorId">Floor</label>
+                <select asp-for="UnitInput.FloorId" required>
+                    <option value="0">Select Floor</option>
+                    @foreach (var floor in Model.Floors)
+                    {
+                        <option value="@floor.FloorId">@floor.FloorName</option>
+                    }
+                </select>
+                <span asp-validation-for="UnitInput.FloorId" class="text-danger"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="UnitInput.AreaSqm">Area (sqm)</label>
+                <input asp-for="UnitInput.AreaSqm" type="number" step="0.01" min="0.01" required />
+                <span asp-validation-for="UnitInput.AreaSqm" class="text-danger"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="UnitInput.BaseRent">Base Rent (EGP)</label>
+                <input asp-for="UnitInput.BaseRent" type="number" step="0.01" min="0" required />
+                <span asp-validation-for="UnitInput.BaseRent" class="text-danger"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="UnitInput.Status">Status</label>
+                <select asp-for="UnitInput.Status" required>
+                    <option value="Available">Available</option>
+                    <option value="Reserved">Reserved</option>
+                    <option value="Occupied">Occupied</option>
+                </select>
+                <span asp-validation-for="UnitInput.Status" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-actions" style="margin-top:18px;">
+            <button type="submit" class="btn btn-primary">Save Unit</button>
+            <button type="button" class="btn" data-toggle-panel="unitFormPanel">Cancel</button>
+        </div>
+    </form>
+</section>
+
+<div class="metric-grid">
+    <article class="metric-card">
+        <div class="metric-card-top"><span>Total Floors</span><span class="metric-icon">▤</span></div>
+        <strong class="metric-value">@Model.Floors.Count</strong>
+        <small class="metric-caption">Registered floors</small>
+    </article>
+    <article class="metric-card">
+        <div class="metric-card-top"><span>Total Units</span><span class="metric-icon">▣</span></div>
+        <strong class="metric-value">@Model.Units.Count</strong>
+        <small class="metric-caption">Commercial units</small>
+    </article>
+    <article class="metric-card">
+        <div class="metric-card-top"><span>Occupied</span><span class="metric-icon">✓</span></div>
+        <strong class="metric-value">@Model.Units.Count(x => x.Status == "Occupied")</strong>
+        <small class="metric-caption">Occupied units</small>
+    </article>
+    <article class="metric-card">
+        <div class="metric-card-top"><span>Available</span><span class="metric-icon">⌂</span></div>
+        <strong class="metric-value">@Model.Units.Count(x => x.Status == "Available")</strong>
+        <small class="metric-caption">Available units</small>
+    </article>
+</div>
+
+<section class="panel" style="margin-top:18px;">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">MALL STRUCTURE</span>
+            <h2>Floor Directory</h2>
+        </div>
+        <span class="panel-subtitle">@Model.Floors.Count floors</span>
+    </div>
+
+    <div class="floor-grid">
+        @foreach (var floor in Model.Floors)
+        {
+            <article class="floor-card">
+                <span>FLOOR @floor.FloorNumber</span>
+                <strong>@floor.FloorName</strong>
+                <small>@floor.Zone</small>
+
+                <div style="display:flex;gap:7px;margin-top:12px;">
+                    <a class="btn btn-soft btn-sm"
+                       asp-page="/Admin/MallUnits"
+                       asp-route-editFloorId="@floor.FloorId">Edit</a>
+
+                    <form method="post" asp-page-handler="DeleteFloor"
+                          onsubmit="return confirm('Delete this floor?');">
+                        <input type="hidden" name="floorId" value="@floor.FloorId" />
+                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                </div>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="panel" style="margin-top:18px;">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">UNIT DIRECTORY</span>
+            <h2>Commercial Units</h2>
+        </div>
+        <span class="panel-subtitle">@Model.Units.Count records shown</span>
+    </div>
+
+    <div class="filter-bar">
+        <select class="filter-control" data-table-filter data-target="unitsTable" data-column="3">
+            <option value="">All floors</option>
+            @foreach (var floor in Model.Floors)
+            {
+                <option value="@floor.FloorName">@floor.FloorName</option>
+            }
+        </select>
+
+        <select class="filter-control" data-table-filter data-target="unitsTable" data-column="6">
+            <option value="">All statuses</option>
+            <option value="Occupied">Occupied</option>
+            <option value="Reserved">Reserved</option>
+            <option value="Available">Available</option>
+        </select>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table" id="unitsTable" data-search-table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Unit Number</th>
+                    <th>Unit Type</th>
+                    <th>Floor</th>
+                    <th>Area (sqm)</th>
+                    <th>Base Rent (EGP)</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var unit in Model.Units)
+                {
+                    <tr>
+                        <td>@unit.UnitId</td>
+                        <td><strong>@unit.UnitNumber</strong></td>
+                        <td>@unit.UnitType</td>
+                        <td>@unit.FloorName</td>
+                        <td>@unit.AreaSqm.ToString("N2")</td>
+                        <td>@unit.BaseRent.ToString("N2")</td>
+                        <td>
+                            <span class="status-pill status-@unit.Status.ToLowerInvariant()">
+                                @unit.Status
+                            </span>
+                        </td>
+                        <td>
+                            <div style="display:flex;gap:6px;">
+                                <a class="btn btn-soft btn-sm"
+                                   asp-page="/Admin/MallUnits"
+                                   asp-route-editUnitId="@unit.UnitId">Edit</a>
+
+                                <form method="post" asp-page-handler="DeleteUnit"
+                                      onsubmit="return confirm('Delete this unit?');">
+                                    <input type="hidden" name="unitId" value="@unit.UnitId" />
+                                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                @if (Model.Units.Count == 0)
+                {
+                    <tr>
+                        <td colspan="8">No commercial units found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

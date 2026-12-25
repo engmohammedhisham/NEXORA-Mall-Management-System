@@ -1,0 +1,394 @@
+[
+  {
+    "file": "00_Welcome_Landing_Page_01_DARK.jpg",
+    "source_file": "00_Welcome_Landing_Page_01.jpg",
+    "source_pdf": "Welcome _ NEXORA MALL.pdf",
+    "source_page": 1,
+    "treatment": "Kept original dark UI",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "00_Welcome_Landing_Page_02_DARK.jpg",
+    "source_file": "00_Welcome_Landing_Page_02.jpg",
+    "source_pdf": "Welcome _ NEXORA MALL.pdf",
+    "source_page": 2,
+    "treatment": "Kept original dark UI",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "01_Sign_In_Page_01_DARK.jpg",
+    "source_file": "01_Sign_In_Page_01.jpg",
+    "source_pdf": "Sign In _ NEXORA MALL.pdf",
+    "source_page": 1,
+    "treatment": "Existing dark sign-in panel retained; white outer canvas and light input fields converted to dark mode.",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "01_Sign_In_Page_02_DARK.jpg",
+    "source_file": "01_Sign_In_Page_02.jpg",
+    "source_pdf": "Sign In _ NEXORA MALL.pdf",
+    "source_page": 2,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "02_Admin_Dashboard_Page_01_DARK.jpg",
+    "source_file": "02_Admin_Dashboard_Page_01.jpg",
+    "source_pdf": "Dashboard _ NEXORA MALL.pdf",
+    "source_page": 1,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "02_Admin_Dashboard_Page_02_DARK.jpg",
+    "source_file": "02_Admin_Dashboard_Page_02.jpg",
+    "source_pdf": "Dashboard _ NEXORA MALL.pdf",
+    "source_page": 2,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "02_Admin_Dashboard_Page_03_DARK.jpg",
+    "source_file": "02_Admin_Dashboard_Page_03.jpg",
+    "source_pdf": "Dashboard _ NEXORA MALL.pdf",
+    "source_page": 3,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "03_Floors_Units_Page_01_DARK.jpg",
+    "source_file": "03_Floors_Units_Page_01.jpg",
+    "source_pdf": "Floors & Units _ NEXORA MALL.pdf",
+    "source_page": 1,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "03_Floors_Units_Page_02_DARK.jpg",
+    "source_file": "03_Floors_Units_Page_02.jpg",
+    "source_pdf": "Floors & Units _ NEXORA MALL.pdf",
+    "source_page": 2,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "03_Floors_Units_Page_03_DARK.jpg",
+    "source_file": "03_Floors_Units_Page_03.jpg",
+    "source_pdf": "Floors & Units _ NEXORA MALL.pdf",
+    "source_page": 3,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "03_Floors_Units_Page_04_DARK.jpg",
+    "source_file": "03_Floors_Units_Page_04.jpg",
+    "source_pdf": "Floors & Units _ NEXORA MALL.pdf",
+    "source_page": 4,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "04_Leasing_Contracts_Page_01_DARK.jpg",
+    "source_file": "04_Leasing_Contracts_Page_01.jpg",
+    "source_pdf": "Leasing & Contracts _ NEXORA MALL.pdf",
+    "source_page": 1,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "04_Leasing_Contracts_Page_02_DARK.jpg",
+    "source_file": "04_Leasing_Contracts_Page_02.jpg",
+    "source_pdf": "Leasing & Contracts _ NEXORA MALL.pdf",
+    "source_page": 2,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "04_Leasing_Contracts_Page_03_DARK.jpg",
+    "source_file": "04_Leasing_Contracts_Page_03.jpg",
+    "source_pdf": "Leasing & Contracts _ NEXORA MALL.pdf",
+    "source_page": 3,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "04_Leasing_Contracts_Page_04_DARK.jpg",
+    "source_file": "04_Leasing_Contracts_Page_04.jpg",
+    "source_pdf": "Leasing & Contracts _ NEXORA MALL.pdf",
+    "source_page": 4,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "05_Finance_Payments_Page_01_DARK.jpg",
+    "source_file": "05_Finance_Payments_Page_01.jpg",
+    "source_pdf": "Finance & Payments _ NEXORA MALL.pdf",
+    "source_page": 1,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "05_Finance_Payments_Page_02_DARK.jpg",
+    "source_file": "05_Finance_Payments_Page_02.jpg",
+    "source_pdf": "Finance & Payments _ NEXORA MALL.pdf",
+    "source_page": 2,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "05_Finance_Payments_Page_03_DARK.jpg",
+    "source_file": "05_Finance_Payments_Page_03.jpg",
+    "source_pdf": "Finance & Payments _ NEXORA MALL.pdf",
+    "source_page": 3,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "05_Finance_Payments_Page_04_DARK.jpg",
+    "source_file": "05_Finance_Payments_Page_04.jpg",
+    "source_pdf": "Finance & Payments _ NEXORA MALL.pdf",
+    "source_page": 4,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "05_Finance_Payments_Page_05_DARK.jpg",
+    "source_file": "05_Finance_Payments_Page_05.jpg",
+    "source_pdf": "Finance & Payments _ NEXORA MALL.pdf",
+    "source_page": 5,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "05_Finance_Payments_Page_06_DARK.jpg",
+    "source_file": "05_Finance_Payments_Page_06.jpg",
+    "source_pdf": "Finance & Payments _ NEXORA MALL.pdf",
+    "source_page": 6,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "06_Operations_Center_Page_01_DARK.jpg",
+    "source_file": "06_Operations_Center_Page_01.jpg",
+    "source_pdf": "Operations _ NEXORA MALL.pdf",
+    "source_page": 1,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "06_Operations_Center_Page_02_DARK.jpg",
+    "source_file": "06_Operations_Center_Page_02.jpg",
+    "source_pdf": "Operations _ NEXORA MALL.pdf",
+    "source_page": 2,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "06_Operations_Center_Page_03_DARK.jpg",
+    "source_file": "06_Operations_Center_Page_03.jpg",
+    "source_pdf": "Operations _ NEXORA MALL.pdf",
+    "source_page": 3,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "06_Operations_Center_Page_04_DARK.jpg",
+    "source_file": "06_Operations_Center_Page_04.jpg",
+    "source_pdf": "Operations _ NEXORA MALL.pdf",
+    "source_page": 4,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "07_Users_Technicians_Page_01_DARK.jpg",
+    "source_file": "07_Users_Technicians_Page_01.jpg",
+    "source_pdf": "Users & Technicians _ NEXORA MALL.pdf",
+    "source_page": 1,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "07_Users_Technicians_Page_02_DARK.jpg",
+    "source_file": "07_Users_Technicians_Page_02.jpg",
+    "source_pdf": "Users & Technicians _ NEXORA MALL.pdf",
+    "source_page": 2,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "07_Users_Technicians_Page_03_DARK.jpg",
+    "source_file": "07_Users_Technicians_Page_03.jpg",
+    "source_pdf": "Users & Technicians _ NEXORA MALL.pdf",
+    "source_page": 3,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "07_Users_Technicians_Page_04_DARK.jpg",
+    "source_file": "07_Users_Technicians_Page_04.jpg",
+    "source_pdf": "Users & Technicians _ NEXORA MALL.pdf",
+    "source_page": 4,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "08_Reports_Insights_Page_01_DARK.jpg",
+    "source_file": "08_Reports_Insights_Page_01.jpg",
+    "source_pdf": "Reports _ NEXORA MALL.pdf",
+    "source_page": 1,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "08_Reports_Insights_Page_02_DARK.jpg",
+    "source_file": "08_Reports_Insights_Page_02.jpg",
+    "source_pdf": "Reports _ NEXORA MALL.pdf",
+    "source_page": 2,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "09_Retail_Catalogue_Page_01_DARK.jpg",
+    "source_file": "09_Retail_Catalogue_Page_01.jpg",
+    "source_pdf": "Retail _ NEXORA MALL.pdf",
+    "source_page": 1,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "09_Retail_Catalogue_Page_02_DARK.jpg",
+    "source_file": "09_Retail_Catalogue_Page_02.jpg",
+    "source_pdf": "Retail _ NEXORA MALL.pdf",
+    "source_page": 2,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "10_Tenant_Dashboard_Page_01_DARK.jpg",
+    "source_file": "10_Tenant_Dashboard_Page_01.jpg",
+    "source_pdf": "2.pdf",
+    "source_page": 1,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "10_Tenant_Dashboard_Page_02_DARK.jpg",
+    "source_file": "10_Tenant_Dashboard_Page_02.jpg",
+    "source_pdf": "2.pdf",
+    "source_page": 2,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "11_Tenant_My_Lease_Page_01_DARK.jpg",
+    "source_file": "11_Tenant_My_Lease_Page_01.jpg",
+    "source_pdf": "My Lease _ NEXORA MALL.pdf",
+    "source_page": 1,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "11_Tenant_My_Lease_Page_02_DARK.jpg",
+    "source_file": "11_Tenant_My_Lease_Page_02.jpg",
+    "source_pdf": "My Lease _ NEXORA MALL.pdf",
+    "source_page": 2,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "12_Tenant_My_Invoices_Page_01_DARK.jpg",
+    "source_file": "12_Tenant_My_Invoices_Page_01.jpg",
+    "source_pdf": "My Invoices _ NEXORA MALL.pdf",
+    "source_page": 1,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "12_Tenant_My_Invoices_Page_02_DARK.jpg",
+    "source_file": "12_Tenant_My_Invoices_Page_02.jpg",
+    "source_pdf": "My Invoices _ NEXORA MALL.pdf",
+    "source_page": 2,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "13_Tenant_Maintenance_Page_01_DARK.jpg",
+    "source_file": "13_Tenant_Maintenance_Page_01.jpg",
+    "source_pdf": "Maintenance _ NEXORA MALL.pdf",
+    "source_page": 1,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "13_Tenant_Maintenance_Page_02_DARK.jpg",
+    "source_file": "13_Tenant_Maintenance_Page_02.jpg",
+    "source_pdf": "Maintenance _ NEXORA MALL.pdf",
+    "source_page": 2,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "14_Tenant_Notifications_Page_01_DARK.jpg",
+    "source_file": "14_Tenant_Notifications_Page_01.jpg",
+    "source_pdf": "Notifications _ NEXORA MALL.pdf",
+    "source_page": 1,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "14_Tenant_Notifications_Page_02_DARK.jpg",
+    "source_file": "14_Tenant_Notifications_Page_02.jpg",
+    "source_pdf": "Notifications _ NEXORA MALL.pdf",
+    "source_page": 2,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "15_Tenant_My_Store_Page_01_DARK.jpg",
+    "source_file": "15_Tenant_My_Store_Page_01.jpg",
+    "source_pdf": "My Store _ NEXORA MALL.pdf",
+    "source_page": 1,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "15_Tenant_My_Store_Page_02_DARK.jpg",
+    "source_file": "15_Tenant_My_Store_Page_02.jpg",
+    "source_pdf": "My Store _ NEXORA MALL.pdf",
+    "source_page": 2,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "16_Tenant_My_Promotions_Page_01_DARK.jpg",
+    "source_file": "16_Tenant_My_Promotions_Page_01.jpg",
+    "source_pdf": "My Promotions _ NEXORA MALL.pdf",
+    "source_page": 1,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "16_Tenant_My_Promotions_Page_02_DARK.jpg",
+    "source_file": "16_Tenant_My_Promotions_Page_02.jpg",
+    "source_pdf": "My Promotions _ NEXORA MALL.pdf",
+    "source_page": 2,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "17_Tenant_My_Profile_Page_01_DARK.jpg",
+    "source_file": "17_Tenant_My_Profile_Page_01.jpg",
+    "source_pdf": "My Profile _ NEXORA MALL.pdf",
+    "source_page": 1,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  },
+  {
+    "file": "17_Tenant_My_Profile_Page_02_DARK.jpg",
+    "source_file": "17_Tenant_My_Profile_Page_02.jpg",
+    "source_pdf": "My Profile _ NEXORA MALL.pdf",
+    "source_page": 2,
+    "treatment": "Converted light UI to navy/gold dark mode",
+    "text_and_data": "Preserved; contact-detail blurring from source retained."
+  }
+]

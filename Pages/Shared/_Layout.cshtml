@@ -1,0 +1,755 @@
+@{
+    var path = Context.Request.Path;
+
+    var isTenant =
+        Context.User.IsInRole("Store Manager/Tenant") ||
+        path.StartsWithSegments("/Tenant");
+
+    var isAdmin =
+        Context.User.IsInRole("Mall Administrator");
+
+    var currentUserId =
+        Context.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value
+        ?? "anonymous";
+
+    var currentTitle =
+        ViewData["Title"]?.ToString() ?? "Dashboard";
+
+    var displayName =
+        Context.User.Identity?.Name ?? "NEXORA User";
+
+    var userRole =
+        Context.User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value
+        ?? "Authorized User";
+
+    var initial =
+        displayName.Trim().Length > 0
+            ? displayName.Trim()[0].ToString().ToUpperInvariant()
+            : "N";
+}
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark" data-language="en">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <meta name="theme-color" content="#0b1422" />
+
+    <title>@currentTitle | NEXORA MALL</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/nexora-dashboard.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/Mall_Mangement_System.styles.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/nexora-app.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/nexora-logout.css"
+          asp-append-version="true" />
+
+</head>
+
+
+<body class="nexora-body">
+
+    <div class="nexora-shell">
+
+
+        <!-- ===================================== -->
+        <!-- SIDEBAR -->
+        <!-- ===================================== -->
+
+        <aside class="nexora-sidebar" id="appSidebar">
+
+           
+            <div class="nexora-brand">
+
+                <a asp-page="@(isTenant ? "/Tenant/Index" : "/Index")"
+                   class="nexora-brand-link">
+
+                    <img src="@Url.Content("~/favicon.ico")"
+                         class="nexora-logo-image"
+                         alt="NEXORA Logo" />
+
+                    <span class="nexora-brand-name">
+                        NEXORA
+                        <small>MALL</small>
+                    </span>
+
+                </a>
+
+                <button class="nexora-menu-toggle"
+                        type="button"
+                        data-sidebar-toggle
+                        aria-label="Toggle menu">
+                    ☰
+                </button>
+
+            </div>
+
+
+
+            <!-- ===================================== -->
+            <!-- NAVIGATION -->
+            <!-- ===================================== -->
+
+            <nav class="nexora-navigation">
+
+
+                @if (isTenant)
+                {
+
+                    <!-- TENANT OVERVIEW -->
+
+                    <div class="nexora-nav-group">
+
+                        <span class="nexora-nav-heading">
+                            OVERVIEW
+                        </span>
+
+                        <a asp-page="/Tenant/Index"
+                           class="nexora-nav-link @(path == "/Tenant" || path == "/Tenant/Index" ? "active" : "")">
+
+                            <span>▦</span>
+                            My Dashboard
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- TENANT ACCOUNT -->
+
+                    <div class="nexora-nav-group">
+
+                        <span class="nexora-nav-heading">
+                            MY ACCOUNT
+                        </span>
+
+
+                        <a asp-page="/Tenant/Lease"
+                           class="nexora-nav-link @(path.StartsWithSegments("/Tenant/Lease") ? "active" : "")">
+
+                            <span>▤</span>
+                            My Lease
+
+                        </a>
+
+
+                        <a asp-page="/Tenant/Invoices"
+                           class="nexora-nav-link @(path.StartsWithSegments("/Tenant/Invoices") ? "active" : "")">
+
+                            <span>▧</span>
+                            My Invoices
+
+                        </a>
+
+
+                        <a asp-page="/Tenant/Maintenance"
+                           class="nexora-nav-link @(path.StartsWithSegments("/Tenant/Maintenance") ? "active" : "")">
+
+                            <span>⚙</span>
+                            Maintenance
+
+                        </a>
+
+
+                        <a asp-page="/Tenant/Notifications"
+                           class="nexora-nav-link @(path.StartsWithSegments("/Tenant/Notifications") ? "active" : "")">
+
+                            <span>♧</span>
+                            Notifications
+
+                        </a>
+
+
+                        <a asp-page="/Tenant/Profile"
+                           class="nexora-nav-link @(path.StartsWithSegments("/Tenant/Profile") ? "active" : "")">
+
+                            <span>♙</span>
+                            My Profile
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- TENANT STORE -->
+
+                    <div class="nexora-nav-group">
+
+                        <span class="nexora-nav-heading">
+                            MY STORE
+                        </span>
+
+
+                        <a asp-page="/Tenant/Store"
+                           class="nexora-nav-link @(path.StartsWithSegments("/Tenant/Store") ? "active" : "")">
+
+                            <span>▣</span>
+                            My Store
+
+                        </a>
+
+
+                        <a asp-page="/Tenant/Promotions"
+                           class="nexora-nav-link @(path.StartsWithSegments("/Tenant/Promotions") ? "active" : "")">
+
+                            <span>✦</span>
+                            Promotions
+
+                        </a>
+
+                    </div>
+
+                }
+
+                else
+                {
+
+                    <!-- ADMIN OVERVIEW -->
+
+                    <div class="nexora-nav-group">
+
+                        <span class="nexora-nav-heading">
+                            OVERVIEW
+                        </span>
+
+
+                        <a asp-page="/Index"
+                           class="nexora-nav-link @(path == "/" || path == "/Index" ? "active" : "")">
+
+                            <span>▦</span>
+                            Dashboard
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- MALL MANAGEMENT -->
+
+                    <div class="nexora-nav-group">
+
+                        <span class="nexora-nav-heading">
+                            MALL MANAGEMENT
+                        </span>
+
+
+                        <a asp-page="/Admin/MallUnits"
+                           class="nexora-nav-link @(path.StartsWithSegments("/Admin/MallUnits") ? "active" : "")">
+
+                            <span>▤</span>
+                            Floors & Units
+
+                        </a>
+
+
+                        <a asp-page="/Admin/People"
+                           class="nexora-nav-link @(path.StartsWithSegments("/Admin/People") ? "active" : "")">
+
+                            <span>♙</span>
+                            Users & Technicians
+
+                        </a>
+
+
+                        <a asp-page="/Admin/Leasing"
+                           class="nexora-nav-link @(path.StartsWithSegments("/Admin/Leasing") ? "active" : "")">
+
+                            <span>▣</span>
+                            Leasing & Contracts
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- FINANCIAL MANAGEMENT -->
+
+                    <div class="nexora-nav-group">
+
+                        <span class="nexora-nav-heading">
+                            FINANCIAL MANAGEMENT
+                        </span>
+
+
+                        <a asp-page="/Admin/Finance"
+                           class="nexora-nav-link @(path.StartsWithSegments("/Admin/Finance") ? "active" : "")">
+
+                            <span>＄</span>
+                            Finance
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- OPERATIONS -->
+
+                    <div class="nexora-nav-group">
+
+                        <span class="nexora-nav-heading">
+                            OPERATIONS
+                        </span>
+
+
+                        <a asp-page="/Admin/Operations"
+                           class="nexora-nav-link @(path.StartsWithSegments("/Admin/Operations") ? "active" : "")">
+
+                            <span>⚙</span>
+                            Operations
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- RETAIL MANAGEMENT -->
+
+                    <div class="nexora-nav-group">
+
+                        <span class="nexora-nav-heading">
+                            RETAIL MANAGEMENT
+                        </span>
+
+
+                        <a asp-page="/Admin/Retail"
+                           class="nexora-nav-link @(path.StartsWithSegments("/Admin/Retail") ? "active" : "")">
+
+                            <span>▥</span>
+                            Retail & Sales
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- ANALYTICS -->
+
+                    <div class="nexora-nav-group">
+
+                        <span class="nexora-nav-heading">
+                            ANALYTICS
+                        </span>
+
+
+                        <a asp-page="/Admin/Reports"
+                           class="nexora-nav-link @(path.StartsWithSegments("/Admin/Reports") ? "active" : "")">
+
+                            <span>▨</span>
+                            Reports
+
+                        </a>
+
+                    </div>
+
+                }
+
+            </nav>
+
+
+            <!-- SIDEBAR FOOTER -->
+
+            <div class="nexora-sidebar-footer">
+
+                <span class="nexora-status-dot"></span>
+
+                <div>
+
+                    <strong>NEXORA WORKSPACE</strong>
+
+                    <small>Management Platform</small>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <div class="nexora-sidebar-overlay"
+             data-sidebar-overlay>
+        </div>
+
+
+
+        <!-- ===================================== -->
+        <!-- MAIN CONTENT -->
+        <!-- ===================================== -->
+
+        <div class="nexora-main">
+
+
+            <!-- ===================================== -->
+            <!-- TOPBAR -->
+            <!-- ===================================== -->
+
+            <header class="nexora-topbar">
+
+
+                <div class="nexora-topbar-left">
+
+
+                    <button class="nexora-mobile-menu"
+                            type="button"
+                            data-sidebar-toggle
+                            aria-label="Open navigation">
+
+                        ☰
+
+                    </button>
+
+
+                    <div class="nexora-breadcrumb">
+
+                        <span>
+                            @(isTenant ? "TENANT PORTAL" : "MANAGEMENT")
+                        </span>
+
+                        <span>/</span>
+
+                        <strong>@currentTitle</strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- TOPBAR ACTIONS -->
+
+                <div class="nexora-topbar-actions">
+
+
+                    <!-- GLOBAL SEARCH -->
+
+                    <label class="nexora-search">
+
+                        <span>⌕</span>
+
+                        <input type="search"
+                               placeholder="Search visible records..."
+                               aria-label="Search"
+                               data-global-search />
+
+                    </label>
+
+
+
+                    <!-- LANGUAGE -->
+
+                    <button class="nexora-language"
+                            type="button"
+                            data-language-toggle
+                            aria-label="Switch language"
+                            title="Switch language">
+
+                        عربي
+
+                    </button>
+
+
+
+                    <!-- THEME -->
+
+                    <button class="nexora-icon-button"
+                            type="button"
+                            data-theme-toggle
+                            aria-label="Change theme">
+
+                        <span class="nexora-theme-light">
+                            ☀
+                        </span>
+
+                        <span class="nexora-theme-dark">
+                            ☾
+                        </span>
+
+                    </button>
+
+
+
+                    <!-- ===================================== -->
+                    <!-- SHARED NOTIFICATION SYSTEM -->
+                    <!-- ADMIN + TENANT -->
+                    <!-- ===================================== -->
+                    @if (isTenant || isAdmin)
+                    {
+
+                        <div class="nexora-notification-wrap"
+                             data-nexora-notifications
+                             data-user-id="@currentUserId"
+                             data-summary-url="@(isTenant ? "/Tenant/Notifications?handler=Summary" : "/Notifications?handler=Summary")">
+
+
+                            <!-- NOTIFICATION BELL -->
+
+                            <button class="nexora-icon-button nexora-notifications"
+                                    type="button"
+                                    data-notification-bell
+                                    aria-label="Notifications"
+                                    title="Notifications"
+                                    aria-expanded="false"
+                                    aria-controls="nexoraNotificationMenu">
+
+
+                                <svg viewBox="0 0 24 24"
+                                     aria-hidden="true"
+                                     focusable="false">
+
+                                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+
+                                    <path d="M10 21h4"></path>
+
+                                </svg>
+
+
+                                <!-- UNREAD COUNT -->
+
+                                <span class="nexora-notification-count"
+                                      data-notification-count
+                                      hidden>
+
+                                    0
+
+                                </span>
+
+                            </button>
+
+
+
+                            <!-- NOTIFICATION DROPDOWN -->
+
+                            <section class="nexora-notification-menu"
+                                     id="nexoraNotificationMenu"
+                                     data-notification-menu
+                                     hidden>
+
+
+                                <!-- DROPDOWN HEADER -->
+
+                                <div class="nexora-notification-menu-header">
+
+
+                                    <div>
+
+                                        <strong>
+                                            Notifications
+                                        </strong>
+
+                                        <small data-notification-summary>
+
+                                            @(isTenant
+                                                ? "Your store alerts"
+                                                : "Latest mall alerts")
+
+                                        </small>
+
+                                    </div>
+
+
+
+                                    <!-- MARK ALL READ -->
+
+                                    <button type="button"
+                                            class="nexora-notification-mark-all"
+                                            data-mark-all-notifications-read>
+
+                                        Mark all read
+
+                                    </button>
+
+
+                                </div>
+
+
+
+                                <!-- NOTIFICATION LIST -->
+
+                                <div class="nexora-notification-menu-list"
+                                     data-notification-preview>
+
+
+                                    <div class="nexora-notification-empty">
+
+                                        Loading notifications...
+
+                                    </div>
+
+
+                                </div>
+
+
+
+                                <!-- VIEW ALL -->
+
+                                <a class="nexora-notification-view-all"
+                                   href="@(isTenant ? "/Tenant/Notifications" : "/Notifications")">
+
+                                    View all notifications
+
+                                </a>
+
+
+                            </section>
+
+
+                        </div>
+
+                    }
+
+
+
+                    <!-- USER INFORMATION -->
+
+                    <div class="nexora-user">
+
+                        <span class="nexora-avatar">
+                            @initial
+                        </span>
+
+
+                        <span class="nexora-user-details">
+
+                            <strong>@displayName</strong>
+
+                            <small>@userRole</small>
+
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- LOGOUT -->
+                    @if (Context.User.Identity?.IsAuthenticated == true)
+                    {
+
+                        <form method="post"
+                              asp-page="/Logout"
+                              class="nexora-logout-form">
+
+
+                            <button type="submit"
+                                    class="nexora-logout-button">
+
+                                <span>⇥</span>
+
+                                <span>Logout</span>
+
+                            </button>
+
+
+                        </form>
+
+                    }
+
+
+                </div>
+
+            </header>
+
+
+
+            <!-- ===================================== -->
+            <!-- PAGE BODY -->
+            <!-- ===================================== -->
+
+            <main class="nexora-content"
+                  id="mainContent">
+
+
+                <div class="nexora-content-inner">
+
+                    @RenderBody()
+
+                </div>
+
+
+
+                <!-- FOOTER -->
+
+                <footer class="nexora-footer">
+
+                    <span>
+                        © @DateTime.Now.Year NEXORA MALL
+                    </span>
+
+                    <span>
+                        SMART MALL MANAGEMENT PLATFORM
+                    </span>
+
+                </footer>
+
+
+            </main>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ===================================== -->
+    <!-- GLOBAL TOAST -->
+    <!-- ===================================== -->
+
+    <div class="toast-message"
+         data-toast-message>
+    </div>
+
+
+
+    <!-- ===================================== -->
+    <!-- JAVASCRIPT -->
+    <!-- ===================================== -->
+
+    <script src="~/js/nexora-language.js"
+            asp-append-version="true">
+    </script>
+
+
+    <script src="~/js/site.js"
+            asp-append-version="true">
+    </script>
+
+
+    <!-- SHARED ADMIN + TENANT NOTIFICATIONS -->
+
+    <script src="~/js/nexora-notifications.js"
+            asp-append-version="true">
+    </script>
+
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+
+</body>
+
+</html>

@@ -1,0 +1,27 @@
+CSAI 202 - MALL MANAGEMENT SYSTEM
+PHASE 1 DELIVERY CHECKLIST
+
+Included in this package:
+- ASP.NET Core Razor Pages project with administrator and tenant screens.
+- Updated SQL Server backup containing 391 validated records across 14 tables.
+- Database creation and table creation scripts.
+- Base sample-data INSERT script (175 rows).
+- Expansion script (214 rows) for the main operational tables.
+- Application query file covering the screens and summary reports.
+- Read-only validation query file.
+- Screen and functionality report in DOCX and PDF formats.
+
+Database validation:
+- The supplied MallManagementDB.bak is the updated 391-record database.
+- The validation result confirms 391 total records.
+- The main operational tables contain at least 30 records; MALL_FLOOR and TECHNICIAN are reference tables with 5 and 7 records respectively.
+- Restore the supplied backup and run validation.sql only.
+- Do not run insert_data.sql or expand_major_tables_to_30.sql on the supplied backup.
+
+Reconstruction note:
+- The base INSERT script contains 175 rows and the expansion script adds 214 rows, producing 389 rows when run from scratch.
+- The supplied backup contains two additional records beyond those scripts: one USER and one TECHNICIAN record. The supplied backup is the authoritative 391-record dataset.
+
+No team number was provided; no team-number placeholder is used in this package.
+
+Phase 1 does not require full login, authorization, or complete CRUD for every module. Those are Phase 2 tasks.

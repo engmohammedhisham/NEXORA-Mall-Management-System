@@ -1,0 +1,310 @@
+﻿@page
+@model Mall_Mangement_System.Pages.Tenant.IndexModel
+
+@{
+    ViewData["Title"] = "My Dashboard";
+}
+
+<div class="page-header">
+    <div>
+        <span class="page-kicker">TENANT PORTAL</span>
+
+        <h1>Welcome, @User.Identity?.Name</h1>
+
+        <p>
+            Your store information, lease status and recent activity.
+        </p>
+    </div>
+
+    <div class="page-actions">
+        <button class="btn" type="button" data-print>
+            Print Summary
+        </button>
+
+        <a asp-page="/Tenant/Maintenance"
+           class="btn btn-primary">
+            + Request Maintenance
+        </a>
+    </div>
+</div>
+
+@if (!Model.HasLease)
+{
+    <div class="panel">
+        <h2>No Active Lease Found</h2>
+        <p>
+            Your account is connected successfully, but no lease
+            contract is currently linked to your account.
+            Please contact mall management.
+        </p>
+    </div>
+}
+else
+{
+    <div class="metric-grid">
+
+        <article class="metric-card">
+            <div class="metric-card-top">
+                <span>My Unit</span>
+                <span class="metric-icon">▦</span>
+            </div>
+
+            <strong class="metric-value">
+                @Model.Lease.UnitNumber
+            </strong>
+
+            <small class="metric-caption">
+                Commercial unit
+            </small>
+        </article>
+
+        <article class="metric-card">
+            <div class="metric-card-top">
+                <span>Monthly Rent</span>
+                <span class="metric-icon">＄</span>
+            </div>
+
+            <strong class="metric-value">
+                @Model.Lease.MonthlyRent.ToString("N0")
+            </strong>
+
+            <small class="metric-caption">
+                EGP per month
+            </small>
+        </article>
+
+        <article class="metric-card">
+            <div class="metric-card-top">
+                <span>Latest Invoice</span>
+                <span class="metric-icon">▧</span>
+            </div>
+
+            <strong class="metric-value">
+                @(Model.HasInvoice
+                    ? Model.LatestInvoice.TotalAmount.ToString("N0")
+                    : "—")
+            </strong>
+
+            <small class="metric-caption">
+                @(Model.HasInvoice
+                    ? "EGP · " + Model.LatestInvoice.Status
+                    : "No invoices available")
+            </small>
+        </article>
+
+        <article class="metric-card">
+            <div class="metric-card-top">
+                <span>Store Products</span>
+                <span class="metric-icon">▣</span>
+            </div>
+
+            <strong class="metric-value">
+                @Model.ProductCount
+            </strong>
+
+            <small class="metric-caption">
+                Products in your store
+            </small>
+        </article>
+
+    </div>
+
+    <div class="content-grid content-grid-wide">
+
+        <section class="panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="section-eyebrow">MY LEASE</span>
+                    <h2>Lease Overview</h2>
+                </div>
+
+                <a asp-page="/Tenant/Lease"
+                   class="btn btn-soft">
+                    View Details ↗
+                </a>
+            </div>
+
+            <div class="info-list">
+
+                <div class="info-row">
+                    <span>Tenant</span>
+                    <strong>@Model.Lease.TenantName</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Lease Reference</span>
+                    <strong>#@Model.Lease.LeaseId</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Unit Number</span>
+                    <strong>@Model.Lease.UnitNumber</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Contract Period</span>
+                    <strong>
+                        @Model.Lease.StartDate —
+                        @Model.Lease.EndDate
+                    </strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Contract Status</span>
+                    <strong>
+                        <span class="status-pill status-active">
+                            @Model.Lease.Status
+                        </span>
+                    </strong>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="section-eyebrow">LATEST BILLING</span>
+                    <h2>Invoice Summary</h2>
+                </div>
+
+                <a asp-page="/Tenant/Invoices"
+                   class="btn btn-soft">
+                    All Invoices ↗
+                </a>
+            </div>
+
+            @if (Model.HasInvoice)
+            {
+                <div class="info-list">
+
+                    <div class="info-row">
+                        <span>Invoice Number</span>
+                        <strong>
+                            #@Model.LatestInvoice.InvoiceId
+                        </strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Billing Month</span>
+                        <strong>
+                            @Model.LatestInvoice.BillingMonth
+                        </strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Rent</span>
+                        <strong>
+                            EGP @Model.LatestInvoice.RentAmount.ToString("N2")
+                        </strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Utilities</span>
+                        <strong>
+                            EGP @Model.LatestInvoice.UtilityAmount.ToString("N2")
+                        </strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Total Amount</span>
+                        <strong>
+                            EGP @Model.LatestInvoice.TotalAmount.ToString("N2")
+                        </strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Status</span>
+                        <strong>
+                            <span class="status-pill">
+                                @Model.LatestInvoice.Status
+                            </span>
+                        </strong>
+                    </div>
+
+                </div>
+            }
+            else
+            {
+                <div class="table-empty">
+                    No invoices are available.
+                </div>
+            }
+
+        </section>
+
+    </div>
+}
+
+<section class="panel">
+
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">SERVICE REQUESTS</span>
+            <h2>My Maintenance Requests</h2>
+        </div>
+
+        <a asp-page="/Tenant/Maintenance"
+           class="btn btn-soft">
+            View Requests ↗
+        </a>
+    </div>
+
+    @if (Model.Tickets.Count > 0)
+    {
+        <div class="table-wrap">
+
+            <table class="data-table" data-search-table>
+
+                <thead>
+                    <tr>
+                        <th>Ticket</th>
+                        <th>Unit</th>
+                        <th>Issue</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var ticket in Model.Tickets)
+                    {
+                        <tr>
+                            <td>#@ticket.TicketId</td>
+
+                            <td>@ticket.UnitNumber</td>
+
+                            <td>
+                                <strong>@ticket.Title</strong>
+                            </td>
+
+                            <td>@ticket.Priority</td>
+
+                            <td>
+                                <span class="status-pill">
+                                    @ticket.Status
+                                </span>
+                            </td>
+
+                            <td>@ticket.CreatedAt</td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+    else
+    {
+        <div class="table-empty">
+            No maintenance requests found.
+        </div>
+    }
+
+</section>

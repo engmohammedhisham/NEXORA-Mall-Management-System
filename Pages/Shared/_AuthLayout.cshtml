@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark" data-language="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101722" />
+    <meta name="description" content="NEXORA MALL Management Platform" />
+    <title>@ViewData["Title"] | NEXORA MALL</title>
+
+    <link rel="icon" type="image/x-icon"
+          href="~/favicon.ico"
+          asp-append-version="true" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/nexora-auth.css"
+          asp-append-version="true" />
+</head>
+
+<body class="auth-body">
+
+    <button class="nexora-auth-language"
+            type="button"
+            data-language-toggle
+            aria-label="Switch language"
+            title="Switch language">
+        عربي
+    </button>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <div class="toast-message" data-toast-message></div>
+
+    <script src="~/js/nexora-language.js"
+            asp-append-version="true"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

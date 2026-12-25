@@ -1,0 +1,224 @@
+@page
+@model Mall_Mangement_System.Pages.Admin.LeasingModel
+@{
+    ViewData["Title"] = "Leasing & Contracts";
+}
+<div class="page-header">
+    <div>
+        <span class="page-kicker">FINANCIAL MANAGEMENT</span>
+        <h1>Lease Contracts</h1>
+        <p>Manage tenant agreements, renewals, contract periods and rental values.</p>
+    </div>
+    <div class="page-actions">
+        <button class="btn" type="button" data-print>Print Contracts</button>
+        <button class="btn btn-primary" type="button" data-toggle-panel="leaseFormPanel">＋ New Contract</button>
+    </div>
+</div>
+@if (TempData["SuccessMessage"] is string success){
+    <div class="demo-banner" style="margin-bottom:18px;">
+        <span class="demo-banner-icon">✓</span>
+        <span>@success</span>
+    </div>
+}
+@if (TempData["ErrorMessage"] is string error){
+    <div class="demo-banner" style="margin-bottom:18px;">
+        <span class="demo-banner-icon">!</span>
+        <span>@error</span>
+    </div>
+}
+<section class="panel" id="leaseFormPanel" style="margin-bottom:18px;" hidden="@(!Model.ShowForm)">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">CONTRACT MANAGEMENT</span>
+            <h2>@(Model.IsRenewal ? "Renew Contract" : Model.LeaseInput.LeaseId > 0 ? "Edit Contract" : "Create New Contract")</h2>
+        </div>
+    </div>
+
+    <form method="post" asp-page-handler="@(Model.LeaseInput.LeaseId > 0 ? "UpdateLease" : "AddLease")">
+        <input type="hidden" asp-for="LeaseInput.LeaseId" />
+        <input type="hidden" asp-for="IsRenewal" />
+
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="form-grid">
+            <div class="form-field">
+                <label asp-for="LeaseInput.TenantUserId">Tenant</label>
+                <select asp-for="LeaseInput.TenantUserId" required>
+                    <option value="0">Select Tenant</option>
+                    @foreach (var tenant in Model.Tenants)
+                    {
+                        <option value="@tenant.Id">@tenant.Name</option>
+                    }
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="LeaseInput.UnitId">Commercial Unit</label>
+                <select asp-for="LeaseInput.UnitId" required>
+                    <option value="0">Select Unit</option>
+                    @foreach (var unit in Model.Units)
+                    {
+                        <option value="@unit.Id">
+                            @unit.Number - @unit.Status - EGP @unit.Rent.ToString("N0")
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="LeaseInput.StartDate">Start Date</label>
+                <input asp-for="LeaseInput.StartDate" type="date" required />
+            </div>
+
+            <div class="form-field">
+                <label asp-for="LeaseInput.EndDate">End Date</label>
+                <input asp-for="LeaseInput.EndDate" type="date" required />
+            </div>
+
+            <div class="form-field">
+                <label asp-for="LeaseInput.MonthlyRent">Monthly Rent (EGP)</label>
+                <input asp-for="LeaseInput.MonthlyRent" type="number" min="0.01" step="0.01" required />
+            </div>
+
+            <div class="form-field">
+                <label asp-for="LeaseInput.DepositAmount">Deposit Amount (EGP)</label>
+                <input asp-for="LeaseInput.DepositAmount" type="number" min="0" step="0.01" required />
+            </div>
+
+            <div class="form-field">
+                <label asp-for="LeaseInput.Status">Contract Status</label>
+                <select asp-for="LeaseInput.Status">
+                    <option value="Active">Active</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Expired">Expired</option>
+                    <option value="Terminated">Terminated</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-actions" style="margin-top:18px;">
+            <button type="submit" class="btn btn-primary">
+                @(Model.IsRenewal ? "Save Renewal" : Model.LeaseInput.LeaseId > 0 ? "Update Contract" : "Save Contract")
+            </button>
+            <a asp-page="/Admin/Leasing" class="btn">Cancel</a>
+        </div>
+    </form>
+</section>
+
+<div class="demo-banner">
+    <span class="demo-banner-icon">i</span>
+    <span><strong>SQL Server:</strong> Contracts are saved to the existing database. Renewals update the contract terms, and termination refreshes unit availability.</span>
+</div>
+
+<div class="metric-grid" style="margin-top:18px;">
+    <article class="metric-card">
+        <div class="metric-card-top"><span>Registered Contracts</span><span class="metric-icon">▣</span></div>
+        <strong class="metric-value">@Model.Leases.Count</strong>
+        <small class="metric-caption">Total contract records</small>
+    </article>
+
+    <article class="metric-card">
+        <div class="metric-card-top"><span>Active Contracts</span><span class="metric-icon">✓</span></div>
+        <strong class="metric-value">@Model.Leases.Count(x => x.Status == "Active")</strong>
+        <small class="metric-caption">Current agreements</small>
+    </article>
+
+    <article class="metric-card">
+        <div class="metric-card-top"><span>Active Monthly Rent</span><span class="metric-icon">＄</span></div>
+        <strong class="metric-value">EGP @Model.Leases.Where(x => x.Status == "Active").Sum(x => x.MonthlyRent).ToString("N0")</strong>
+        <small class="metric-caption">Monthly contracted rent</small>
+    </article>
+
+    <article class="metric-card">
+        <div class="metric-card-top"><span>Tenants</span><span class="metric-icon">♙</span></div>
+        <strong class="metric-value">@Model.Leases.Select(x => x.TenantName).Distinct().Count()</strong>
+        <small class="metric-caption">Tenants with contracts</small>
+    </article>
+</div>
+
+<section class="panel" style="margin-top:18px;">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">CONTRACT REGISTER</span>
+            <h2>Lease Agreements</h2>
+        </div>
+        <span class="panel-subtitle">@Model.Leases.Count records</span>
+    </div>
+
+    <div class="filter-bar">
+        <select class="filter-control" data-table-filter data-target="leasesTable" data-column="7">
+            <option value="">All statuses</option>
+            <option value="Active">Active</option>
+            <option value="Pending">Pending</option>
+            <option value="Expired">Expired</option>
+            <option value="Terminated">Terminated</option>
+        </select>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table" id="leasesTable" data-search-table>
+            <thead>
+                <tr>
+                    <th>Lease ID</th>
+                    <th>Tenant</th>
+                    <th>Unit</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Monthly Rent</th>
+                    <th>Deposit</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var lease in Model.Leases)
+                {
+                    <tr>
+                        <td>@lease.LeaseId</td>
+                        <td><strong>@lease.TenantName</strong></td>
+                        <td>@lease.UnitNumber</td>
+                        <td>@lease.StartDate</td>
+                        <td>@lease.EndDate</td>
+                        <td>EGP @lease.MonthlyRent.ToString("N2")</td>
+                        <td>EGP @lease.DepositAmount.ToString("N2")</td>
+                        <td>
+                            <span class="status-pill status-@lease.Status.ToLowerInvariant()">
+                                @lease.Status
+                            </span>
+                        </td>
+                        <td>
+                            <div class="form-actions">
+                                @if (lease.Status != "Terminated")
+                                {
+                                    <a class="btn btn-soft btn-sm"
+                                       asp-page="/Admin/Leasing"
+                                       asp-route-editLeaseId="@lease.LeaseId">Edit</a>
+                                }
+
+                                @if (lease.Status == "Active" || lease.Status == "Pending")
+                                {
+                                    <a class="btn btn-soft btn-sm"
+                                       asp-page="/Admin/Leasing"
+                                       asp-route-renewLeaseId="@lease.LeaseId">Renew</a>
+
+                                    <form method="post"
+                                          asp-page-handler="TerminateLease"
+                                          onsubmit="return confirm('Terminate this contract? The unit availability will be updated.');">
+                                        <input type="hidden" name="id" value="@lease.LeaseId" />
+                                        <button type="submit" class="btn btn-sm">Terminate</button>
+                                    </form>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+
+                @if (Model.Leases.Count == 0)
+                {
+                    <tr><td colspan="9">No lease contracts found.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

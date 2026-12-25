@@ -1,0 +1,144 @@
+﻿@page
+@model Mall_Mangement_System.Pages.Tenant.TenantNotificationsModel
+
+@{
+    ViewData["Title"] = "Notifications";
+}
+
+<div class="page-header">
+    <div>
+        <span class="page-kicker">TENANT PORTAL / ALERT CENTER</span>
+        <h1>My Notifications</h1>
+        <p>Stay updated with your invoices, lease, maintenance and store activities.</p>
+    </div>
+</div>
+
+<div class="metric-grid">
+
+    <article class="metric-card">
+        <div class="metric-card-top">
+            <span>Total Notifications</span>
+            <span class="metric-icon">♧</span>
+        </div>
+        <strong class="metric-value">@Model.Notifications.Count</strong>
+        <small class="metric-caption">Your current notifications</small>
+    </article>
+
+    <article class="metric-card">
+        <div class="metric-card-top">
+            <span>Urgent</span>
+            <span class="metric-icon">!</span>
+        </div>
+        <strong class="metric-value">@Model.UrgentCount</strong>
+        <small class="metric-caption">Require immediate attention</small>
+    </article>
+
+    <article class="metric-card">
+        <div class="metric-card-top">
+            <span>Warnings</span>
+            <span class="metric-icon">⚠</span>
+        </div>
+        <strong class="metric-value">@Model.WarningCount</strong>
+        <small class="metric-caption">Require follow-up</small>
+    </article>
+
+    <article class="metric-card">
+        <div class="metric-card-top">
+            <span>Successful Payments</span>
+            <span class="metric-icon">✓</span>
+        </div>
+        <strong class="metric-value">@Model.SuccessCount</strong>
+        <small class="metric-caption">Payment confirmations</small>
+    </article>
+
+</div>
+
+<section class="panel" style="margin-top:20px">
+
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">YOUR ACCOUNT ACTIVITY</span>
+            <h2>Recent Notifications</h2>
+        </div>
+
+        <span class="panel-subtitle">
+            @Model.Notifications.Count notifications
+        </span>
+    </div>
+
+    @if (!Model.Notifications.Any())
+    {
+        <div class="empty-state">
+            <h3>You're all caught up!</h3>
+            <p>You don't have any notifications at the moment.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-wrap">
+
+            <table class="data-table">
+
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Notification</th>
+                        <th>Date</th>
+                        <th>Reference</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model.Notifications)
+                    {
+                        var css = item.Severity switch
+                        {
+                            "Urgent" => "status-overdue",
+                            "Warning" => "status-pending",
+                            "Success" => "status-paid",
+                            _ => ""
+                        };
+
+                        <tr>
+
+                            <td>@item.Category</td>
+
+                            <td>
+                                <span class="status-pill @css">
+                                    @item.Severity
+                                </span>
+                            </td>
+
+                            <td>
+                                <strong>@item.Title</strong>
+                                <br />
+                                <small>@item.Message</small>
+                            </td>
+
+                            <td>
+                                @item.OccurredAt.ToString("dd MMM yyyy")
+                            </td>
+
+                            <td>@item.Reference</td>
+
+                            <td>
+                                <a href="@item.TargetPage"
+                                   class="btn btn-soft">
+                                    View
+                                </a>
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</section>

@@ -1,0 +1,86 @@
+﻿@page
+@model Mall_Mangement_System.Pages.Admin.PromotionsModel
+
+@{
+    ViewData["Title"] = "Mall Promotions";
+}
+
+<div class="page-header">
+    <div>
+        <span class="page-kicker">MANAGEMENT / PROMOTIONS</span>
+        <h1>Mall Promotions</h1>
+        <p>Monitor promotional campaigns created by mall tenants.</p>
+    </div>
+    <div class="page-actions">
+        <button class="btn" type="button" data-print>Print Promotions</button>
+    </div>
+</div>
+
+<div class="demo-banner">
+    <span class="demo-banner-icon">i</span>
+    <span>Read-only access. Store managers are responsible for managing their own campaigns.</span>
+</div>
+
+<section class="panel">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">ALL MALL STORES</span>
+            <h2>Promotional Campaigns</h2>
+        </div>
+        <span class="panel-subtitle">@Model.Promotions.Count campaigns</span>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table" data-search-table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Store</th>
+                    <th>Created By</th>
+                    <th>Campaign</th>
+                    <th>Discount Type</th>
+                    <th>Discount Value</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Promotions.Count == 0)
+                {
+                    <tr>
+                        <td colspan="9" style="text-align:center;padding:24px;">
+                            No promotions available.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var promotion in Model.Promotions)
+                    {
+                        <tr>
+                            <td>@promotion.PromotionId</td>
+                            <td>@promotion.UnitNumber</td>
+                            <td>@promotion.CreatedBy</td>
+                            <td><strong>@promotion.Title</strong></td>
+                            <td>@promotion.DiscountType</td>
+                            <td>
+                                @if (promotion.DiscountType == "Percentage")
+                                {
+                                    @($"{promotion.DiscountValue:N2}%")
+                                }
+                                else
+                                {
+                                    @($"EGP {promotion.DiscountValue:N2}")
+                                }
+                            </td>
+                            <td>@promotion.StartDate</td>
+                            <td>@promotion.EndDate</td>
+                            <td>@promotion.Status</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

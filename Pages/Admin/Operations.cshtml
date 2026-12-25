@@ -1,0 +1,368 @@
+@page
+@model Mall_Mangement_System.Pages.Admin.OperationsModel
+
+@{
+    ViewData["Title"] = "Operations";
+}
+
+<div class="page-header">
+    <div>
+        <span class="page-kicker">MALL OPERATIONS</span>
+        <h1>Operations Center</h1>
+        <p>Manage maintenance requests, technician assignments and service activities.</p>
+    </div>
+    <div class="page-actions">
+        <button class="btn" type="button" data-print>Print Operations</button>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] is string success)
+{
+    <div class="demo-banner">
+        <span class="demo-banner-icon">✓</span>
+        <span>@success</span>
+    </div>
+}
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<div class="metric-grid">
+    <article class="metric-card">
+        <div class="metric-card-top">
+            <span>Maintenance Tickets</span>
+            <span class="metric-icon">⚙</span>
+        </div>
+        <strong class="metric-value">@Model.Tickets.Count</strong>
+        <small class="metric-caption">Tickets in SQL Server</small>
+    </article>
+
+    <article class="metric-card">
+        <div class="metric-card-top">
+            <span>Active Technicians</span>
+            <span class="metric-icon">♙</span>
+        </div>
+        <strong class="metric-value">@Model.Technicians.Count</strong>
+        <small class="metric-caption">Available for assignment</small>
+    </article>
+
+    <article class="metric-card">
+        <div class="metric-card-top">
+            <span>Utility Readings</span>
+            <span class="metric-icon">◷</span>
+        </div>
+        <strong class="metric-value">@Model.UtilityReadings.Count</strong>
+        <small class="metric-caption">Meter records</small>
+    </article>
+
+    <article class="metric-card">
+        <div class="metric-card-top">
+            <span>Maintenance Updates</span>
+            <span class="metric-icon">↻</span>
+        </div>
+        <strong class="metric-value">@Model.UpdateCount</strong>
+        <small class="metric-caption">Recorded activities</small>
+    </article>
+</div>
+
+<details class="panel" style="margin-bottom:18px;"
+         open="@(Model.OpenPanel == "ticket" ? "open" : null)">
+    <summary class="panel-heading">
+        <div>
+            <span class="section-eyebrow">SERVICE DESK</span>
+            <h2>＋ Create Maintenance Ticket</h2>
+        </div>
+        <span class="panel-subtitle">Open / Close</span>
+    </summary>
+
+    <div style="padding:20px;">
+        <form method="post" asp-page-handler="CreateTicket">
+            <div class="form-grid">
+                <div class="form-field">
+                    <label>Tenant</label>
+                    <select asp-for="Ticket.TenantId" required>
+                        <option value="0">Select Tenant</option>
+                        @foreach (var tenant in Model.Tenants)
+                        {
+                            <option value="@tenant.UserId">@tenant.FullName</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label>Commercial Unit</label>
+                    <select asp-for="Ticket.UnitId" required>
+                        <option value="0">Select Unit</option>
+                        @foreach (var unit in Model.Units)
+                        {
+                            <option value="@unit.UnitId">@unit.UnitNumber</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label>Issue Title</label>
+                    <input asp-for="Ticket.Title" required maxlength="150" />
+                </div>
+
+                <div class="form-field">
+                    <label>Priority</label>
+                    <select asp-for="Ticket.Priority">
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+
+                <div class="form-field" style="grid-column:1/-1;">
+                    <label>Description</label>
+                    <textarea asp-for="Ticket.Description"
+                              rows="3" required></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions" style="margin-top:18px;">
+                <button class="btn btn-primary" type="submit">
+                    Create Ticket
+                </button>
+            </div>
+        </form>
+    </div>
+</details>
+
+<details class="panel" style="margin-bottom:18px;"
+         open="@(Model.OpenPanel == "assignment" ? "open" : null)">
+    <summary class="panel-heading">
+        <div>
+            <span class="section-eyebrow">TECHNICIAN MANAGEMENT</span>
+            <h2>＋ Assign Technician</h2>
+        </div>
+        <span class="panel-subtitle">Open / Close</span>
+    </summary>
+
+    <div style="padding:20px;">
+        <form method="post" asp-page-handler="AssignTechnician">
+            <div class="form-grid">
+                <div class="form-field">
+                    <label>Maintenance Ticket</label>
+                    <select asp-for="Assignment.TicketId" required>
+                        <option value="0">Select Ticket</option>
+                        @foreach (var ticket in Model.Tickets.Where(x => x.Status != "Resolved"))
+                        {
+                            <option value="@ticket.TicketId">
+                                #@ticket.TicketId - @ticket.Title
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label>Technician</label>
+                    <select asp-for="Assignment.TechnicianId" required>
+                        <option value="0">Select Technician</option>
+                        @foreach (var technician in Model.Technicians)
+                        {
+                            <option value="@technician.TechnicianId">
+                                @technician.FullName - @technician.Specialization
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label>Assignment Note</label>
+                    <input asp-for="Assignment.Note" maxlength="500"
+                           placeholder="Optional note" />
+                </div>
+            </div>
+
+            <div class="form-actions" style="margin-top:18px;">
+                <button class="btn btn-primary" type="submit">
+                    Confirm Assignment
+                </button>
+            </div>
+        </form>
+    </div>
+</details>
+
+<details class="panel" style="margin-bottom:18px;"
+         open="@(Model.OpenPanel == "status" ? "open" : null)">
+    <summary class="panel-heading">
+        <div>
+            <span class="section-eyebrow">WORKFLOW MANAGEMENT</span>
+            <h2>Update Ticket Status</h2>
+        </div>
+        <span class="panel-subtitle">Open / Close</span>
+    </summary>
+
+    <div style="padding:20px;">
+        <form method="post" asp-page-handler="UpdateStatus">
+            <div class="form-grid">
+                <div class="form-field">
+                    <label>Maintenance Ticket</label>
+                    <select asp-for="StatusUpdate.TicketId" required>
+                        <option value="0">Select Ticket</option>
+                        @foreach (var ticket in Model.Tickets)
+                        {
+                            <option value="@ticket.TicketId">
+                                #@ticket.TicketId - @ticket.Title
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label>New Status</label>
+                    <select asp-for="StatusUpdate.Status">
+                        <option value="Open">Open</option>
+                        <option value="Assigned">Assigned</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label>Update Note</label>
+                    <input asp-for="StatusUpdate.Note" maxlength="500"
+                           placeholder="Describe the work progress" />
+                </div>
+            </div>
+
+            <div class="form-actions" style="margin-top:18px;">
+                <button class="btn btn-primary" type="submit">
+                    Update Status
+                </button>
+            </div>
+        </form>
+    </div>
+</details>
+
+<section class="panel">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">SERVICE DESK</span>
+            <h2>Maintenance Ticket Queue</h2>
+        </div>
+        <span class="panel-subtitle">
+            @Model.Tickets.Count records
+        </span>
+    </div>
+
+    <div class="filter-bar">
+        <select class="filter-control" data-table-filter
+                data-target="ticketsTable" data-column="5">
+            <option value="">All priorities</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+        </select>
+
+        <select class="filter-control" data-table-filter
+                data-target="ticketsTable" data-column="6">
+            <option value="">All statuses</option>
+            <option value="Open">Open</option>
+            <option value="Assigned">Assigned</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+        </select>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table" id="ticketsTable" data-search-table>
+            <thead>
+                <tr>
+                    <th>Ticket</th>
+                    <th>Unit</th>
+                    <th>Submitted By</th>
+                    <th>Technician</th>
+                    <th>Issue</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var ticket in Model.Tickets)
+                {
+                    <tr>
+                        <td>#@ticket.TicketId</td>
+                        <td><strong>@ticket.UnitNumber</strong></td>
+                        <td>@ticket.SubmittedBy</td>
+                        <td>@ticket.TechnicianName</td>
+                        <td>@ticket.Title</td>
+                        <td>
+                            <span class="status-pill status-@ticket.Priority.ToLowerInvariant()">
+                                @ticket.Priority
+                            </span>
+                        </td>
+                        <td>
+                            <span class="status-pill status-@ticket.Status.ToLowerInvariant().Replace(" ", "-")">
+                                @ticket.Status
+                            </span>
+                        </td>
+                        <td>@ticket.CreatedAt</td>
+                    </tr>
+                }
+
+                @if (Model.Tickets.Count == 0)
+                {
+                    <tr>
+                        <td colspan="8">No maintenance tickets found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel" style="margin-top:18px;">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">METER ACTIVITY</span>
+            <h2>Utility Readings</h2>
+        </div>
+        <a class="btn btn-soft" asp-page="/Admin/Finance">
+            Manage Readings
+        </a>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table" id="operationsUtilityTable" data-search-table>
+            <thead>
+                <tr>
+                    <th>Reading ID</th>
+                    <th>Invoice</th>
+                    <th>Unit</th>
+                    <th>Utility</th>
+                    <th>Previous</th>
+                    <th>Current</th>
+                    <th>Consumption</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var reading in Model.UtilityReadings)
+                {
+                    <tr>
+                        <td>@reading.ReadingId</td>
+                        <td>#@reading.InvoiceId</td>
+                        <td>@reading.UnitNumber</td>
+                        <td>@reading.UtilityType</td>
+                        <td>@reading.PreviousReading.ToString("N2")</td>
+                        <td>@reading.CurrentReading.ToString("N2")</td>
+                        <td>@reading.Consumption.ToString("N2")</td>
+                        <td>@reading.ReadingDate</td>
+                    </tr>
+                }
+
+                @if (Model.UtilityReadings.Count == 0)
+                {
+                    <tr>
+                        <td colspan="8">No utility readings found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

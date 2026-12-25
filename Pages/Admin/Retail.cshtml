@@ -1,0 +1,73 @@
+@page
+@model Mall_Mangement_System.Pages.Admin.RetailModel
+
+@{
+    ViewData["Title"] = "Retail";
+}
+
+<div class="page-header">
+    <div>
+        <span class="page-kicker">MANAGEMENT / RETAIL</span>
+        <h1>Store Products</h1>
+        <p>View products and prices listed by mall tenants.</p>
+    </div>
+    <div class="page-actions">
+        <a class="btn" href="/Admin/Promotions">View Promotions</a>
+        <button class="btn" type="button" data-print>Print Catalogue</button>
+    </div>
+</div>
+
+<div class="demo-banner">
+    <span class="demo-banner-icon">i</span>
+    <span>Read-only catalogue. Tenants manage their own products and prices.</span>
+</div>
+
+<section class="panel">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">MALL-WIDE CATALOGUE</span>
+            <h2>Products by Store</h2>
+        </div>
+        <span class="panel-subtitle">@Model.Products.Count products</span>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table" data-search-table>
+            <thead>
+                <tr>
+                    <th>Store</th>
+                    <th>Product</th>
+                    <th>SKU</th>
+                    <th>Category</th>
+                    <th>Price (EGP)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Products.Count == 0)
+                {
+                    <tr>
+                        <td colspan="5" style="text-align:center;padding:24px;">
+                            No products recorded.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var product in Model.Products)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@product.StoreName</strong>
+                                <div>@product.UnitNumber</div>
+                            </td>
+                            <td>@product.ProductName</td>
+                            <td>@product.Sku</td>
+                            <td>@product.Category</td>
+                            <td><strong>EGP @product.UnitPrice.ToString("N2")</strong></td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

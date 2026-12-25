@@ -1,0 +1,119 @@
+@page "/Admin/Index"
+@model IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var name = User.Identity?.Name ?? "Administrator";
+    var maxRevenue = Math.Max(1, Model.MonthlyRevenue.Count == 0 ? 0 : Model.MonthlyRevenue.Max(x => x.Revenue));
+    var previous = Model.Financial.PreviousMonthCollected;
+    var change = previous == 0 ? 0 : (Model.Financial.CurrentMonthCollected - previous) / previous * 100;
+    var resources = new[] {
+        (Name:"Users",Value:Model.UserCount,Key:"userCount"),
+        (Name:"Technicians",Value:Model.TechnicianCount,Key:"technicianCount"),
+        (Name:"Utility Readings",Value:Model.UtilityReadingCount,Key:"utilityReadingCount"),
+        (Name:"Promotions",Value:Model.PromotionCount,Key:"promotionCount")
+    };
+}
+<div class="nx-dashboard" data-refresh-url="@Url.Page("/Index", "Analytics")">
+    <header class="nx-dashboard-heading">
+        <div>
+            <span class="nx-eyebrow">NEXORA MALL / MANAGEMENT</span>
+            <h1>Good day, @name</h1>
+            <p>Your mall's financial and operational overview.</p>
+        </div>
+        <div class="nx-dashboard-date"><span class="nx-live-dot"></span>DATABASE CONNECTED<strong id="lastUpdated">@DateTime.Now.ToString("hh:mm tt")</strong></div>
+    </header>
+    <section class="nx-kpi-section">
+        <div class="nx-section-heading"><div><span class="nx-eyebrow">PERFORMANCE SNAPSHOT</span><h2>Management Overview</h2></div><span class="nx-section-note">SQL SERVER DATA</span></div>
+        <div class="nx-kpi-grid">
+            @foreach (var item in new[] {
+                (Title:"Commercial Units",Value:Model.CommercialUnitCount,Icon:"▦",Key:"commercialUnitCount",Page:"/Admin/MallUnits"),
+                (Title:"Mall Floors",Value:Model.FloorCount,Icon:"▤",Key:"floorCount",Page:"/Admin/MallUnits"),
+                (Title:"Lease Contracts",Value:Model.LeaseContractCount,Icon:"▣",Key:"leaseContractCount",Page:"/Admin/Leasing"),
+                (Title:"Rent Invoices",Value:Model.RentInvoiceCount,Icon:"▧",Key:"rentInvoiceCount",Page:"/Admin/Finance"),
+                (Title:"Payments",Value:Model.PaymentCount,Icon:"＄",Key:"paymentCount",Page:"/Admin/Finance"),
+                (Title:"Maintenance",Value:Model.MaintenanceTicketCount,Icon:"⚙",Key:"maintenanceTicketCount",Page:"/Admin/Operations"),
+                (Title:"Store Products",Value:Model.ProductCount,Icon:"▥",Key:"productCount",Page:"/Admin/Retail"),
+                (Title:"Sales Transactions",Value:Model.SaleCount,Icon:"↗",Key:"saleCount",Page:"/Admin/Retail")
+            })
+            {
+                <a asp-page="@item.Page" class="nx-kpi-card">
+                    <div class="nx-kpi-top"><span>@item.Title</span><span class="nx-kpi-icon">@item.Icon</span></div>
+                    <strong data-count-key="@item.Key">@item.Value.ToString("N0")</strong>
+                    <div class="nx-kpi-bottom"><span>Database records</span><span>↗</span></div>
+                </a>
+            }
+        </div>
+    </section>
+    <section class="nx-financial-section">
+        <div class="nx-section-heading"><div><span class="nx-eyebrow">FINANCIAL MANAGEMENT</span><h2>Financial Performance</h2></div></div>
+        <div class="nx-financial-grid">
+            <article class="nx-financial-card"><span>Total Collected</span><strong id="totalCollected">EGP @Model.Financial.TotalCollected.ToString("N0")</strong><small>All completed payments</small></article>
+            <article class="nx-financial-card"><span>This Month</span><strong id="currentMonth">EGP @Model.Financial.CurrentMonthCollected.ToString("N0")</strong><small id="monthChange">@(previous == 0 ? "No previous data" : $"{Math.Abs(change):N1}% vs previous month")</small></article>
+            <article class="nx-financial-card"><span>Outstanding</span><strong id="outstandingAmount">EGP @Model.Financial.OutstandingAmount.ToString("N0")</strong><small>Unpaid invoices</small></article>
+            <article class="nx-financial-card"><span>Overdue</span><strong id="overdueAmount">EGP @Model.Financial.OverdueAmount.ToString("N0")</strong><small>Past due date</small></article>
+        </div>
+    </section>
+    <section class="nx-dashboard-panels">
+        <article class="nx-panel nx-revenue-panel">
+            <div class="nx-panel-heading"><div><span class="nx-eyebrow">COLLECTION ANALYTICS</span><h2>Monthly Revenue</h2></div><span class="nx-panel-icon">↗</span></div>
+            <div class="nx-revenue-chart" id="revenueChart">
+                @for (var i = 0; i < Model.MonthlyRevenue.Count; i++)
+                {
+                    var item = Model.MonthlyRevenue[i];
+                    var height = (int)Math.Round(item.Revenue / maxRevenue * 100);
+                    <div class="nx-chart-column" data-month-index="@i">
+                        <strong data-month-value>@item.Revenue.ToString("N0")</strong>
+                        <div class="nx-chart-track"><span data-month-bar style="height:@height%"></span></div>
+                        <small data-month-label>@item.Label</small>
+                    </div>
+                }
+            </div>
+        </article>
+        <article class="nx-panel nx-occupancy-panel">
+            <div class="nx-panel-heading"><div><span class="nx-eyebrow">PROPERTY MANAGEMENT</span><h2>Occupancy Overview</h2></div><span class="nx-panel-icon">◈</span></div>
+            <div class="nx-occupancy-main"><strong id="occupancyRate">@Model.Occupancy.OccupancyRate.ToString("N1")%</strong><span>Occupancy Rate</span></div>
+            <div class="nx-occupancy-track"><span id="occupancyBar" style="width:@Model.Occupancy.OccupancyRate%"></span></div>
+            <div class="nx-occupancy-list">
+                <div><span>Occupied</span><strong id="occupiedUnits">@Model.Occupancy.OccupiedUnits</strong></div>
+                <div><span>Available</span><strong id="availableUnits">@Model.Occupancy.AvailableUnits</strong></div>
+                <div><span>Reserved</span><strong id="reservedUnits">@Model.Occupancy.ReservedUnits</strong></div>
+                <div><span>Total Units</span><strong id="totalUnits">@Model.Occupancy.TotalUnits</strong></div>
+            </div>
+        </article>
+    </section>
+    <section class="nx-dashboard-panels nx-lower-panels">
+        <article class="nx-panel">
+            <div class="nx-panel-heading"><div><span class="nx-eyebrow">TENANT PERFORMANCE</span><h2>Top 10 Tenants</h2></div></div>
+            <div class="nx-table-wrap">
+                <table class="nx-table">
+                    <thead><tr><th>Tenant</th><th>Units</th><th>Monthly Rent</th></tr></thead>
+                    <tbody id="topTenantsBody">
+                        @foreach (var tenant in Model.TopTenants)
+                        {
+                            <tr><td>@tenant.TenantName</td><td>@tenant.UnitNumbers</td><td>EGP @tenant.MonthlyRent.ToString("N0")</td></tr>
+                        }
+                        @if (Model.TopTenants.Count == 0)
+                        {
+                            <tr><td colspan="3">No active tenants found.</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </article>
+        <article class="nx-panel">
+            <div class="nx-panel-heading"><div><span class="nx-eyebrow">DATABASE INSIGHTS</span><h2>Operational Resources</h2></div></div>
+            <div class="nx-resource-list">
+                @foreach (var item in resources)
+                {
+                    <div class="nx-resource"><div class="nx-resource-info"><span>@item.Name</span><strong data-count-key="@item.Key">@item.Value</strong></div></div>
+                }
+            </div>
+            <div class="nx-record-summary"><span>Total Database Records</span><strong id="totalRecords">@Model.TotalSampleRows.ToString("N0")</strong></div>
+        </article>
+    </section>
+    <div class="nx-refresh-status"><span class="nx-live-dot"></span>Automatic database refresh every 30 seconds <span id="refreshStatus">Connected</span></div>
+</div>
+@section Scripts {
+    <script src="~/js/nexora-dashboard.js" asp-append-version="true"></script>
+}
+

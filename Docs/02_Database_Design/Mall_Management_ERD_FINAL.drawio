@@ -1,0 +1,695 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" agent="OpenAI" version="24.7.17">
+  <diagram id="mall_erd_final" name="Mall Management - Chen ERD">
+    <mxGraphModel dx="3721" dy="2937" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3721" pageHeight="2937" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="erd_title" value="MALL MANAGEMENT SYSTEM — CHEN ERD" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=26;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="80" y="35" width="3561" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_USER" value="USER" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#1d4ed8;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1376" y="1710" width="310" height="97" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_MALL_FLOOR" value="MALL_FLOOR" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#1d4ed8;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2572" y="1244" width="310" height="97" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_COMMERCIAL_UNIT" value="COMMERCIAL_UNIT" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#1d4ed8;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1848" y="1571" width="310" height="97" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_LEASE_CONTRACT" value="LEASE_CONTRACT" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#1d4ed8;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1313" y="1274" width="310" height="97" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_RENT_INVOICE" value="RENT_INVOICE" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#1d4ed8;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1327" y="908" width="310" height="97" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_PAYMENT" value="PAYMENT" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#1d4ed8;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1062" y="479" width="310" height="97" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_UTILITY_READING" value="UTILITY_READING" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#1d4ed8;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="429" y="912" width="310" height="97" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_MAINTENANCE_TICKET" value="MAINTENANCE_TICKET" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#1d4ed8;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1327" y="2100" width="310" height="97" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_TECHNICIAN" value="TECHNICIAN" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#1d4ed8;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1413" y="2572" width="310" height="97" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_MAINTENANCE_UPDATE" value="MAINTENANCE_UPDATE" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#1d4ed8;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="460" y="2071" width="364" height="97" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_STORE_PRODUCT" value="STORE_PRODUCT" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#1d4ed8;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2693" y="1754" width="310" height="97" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_SALES_TRANSACTION" value="SALES_TRANSACTION" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#1d4ed8;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2056" y="1958" width="310" height="97" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_SALES_TRANSACTION_DETAIL" value="SALES_TRANSACTION_DETAIL" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#1d4ed8;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2673" y="2222" width="435" height="97" as="geometry"/>
+        </mxCell>
+        <mxCell id="ent_PROMOTION" value="PROMOTION" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dbeafe;strokeColor=#1d4ed8;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1814" y="1240" width="310" height="97" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_r0" value="contains" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dcfce7;strokeColor=#15803d;strokeWidth=1.6;fontSize=11;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2397" y="1358" width="241" height="121" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_r1" value="leased under" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dcfce7;strokeColor=#15803d;strokeWidth=1.6;fontSize=11;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1659" y="1356" width="241" height="121" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_r2" value="tenant signs" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dcfce7;strokeColor=#15803d;strokeWidth=1.6;fontSize=11;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1237" y="1479" width="241" height="121" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_r3" value="generates" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dcfce7;strokeColor=#15803d;strokeWidth=1.6;fontSize=11;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="1115" width="241" height="121" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_r4" value="receives payments" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dcfce7;strokeColor=#15803d;strokeWidth=1.6;fontSize=11;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1306" y="597" width="241" height="121" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_r5" value="includes readings" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dcfce7;strokeColor=#15803d;strokeWidth=1.6;fontSize=11;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="756" y="938" width="241" height="121" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_r6" value="submits" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dcfce7;strokeColor=#15803d;strokeWidth=1.6;fontSize=11;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1299" y="1962" width="241" height="121" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_r7" value="has requests" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dcfce7;strokeColor=#15803d;strokeWidth=1.6;fontSize=11;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1797" y="1857" width="241" height="121" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_r8" value="assigned to" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dcfce7;strokeColor=#15803d;strokeWidth=1.6;fontSize=11;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1397" y="2434" width="241" height="121" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_r9" value="has updates" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dcfce7;strokeColor=#15803d;strokeWidth=1.6;fontSize=11;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="941" y="2104" width="241" height="121" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_r10" value="records update" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dcfce7;strokeColor=#15803d;strokeWidth=1.6;fontSize=11;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="735" y="1933" width="241" height="121" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_r11" value="stocks" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dcfce7;strokeColor=#15803d;strokeWidth=1.6;fontSize=11;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2435" y="1651" width="241" height="121" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_r12" value="records sales" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dcfce7;strokeColor=#15803d;strokeWidth=1.6;fontSize=11;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2056" y="1811" width="241" height="121" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_r13" value="records" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dcfce7;strokeColor=#15803d;strokeWidth=1.6;fontSize=11;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1539" y="1825" width="241" height="121" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_r14" value="contains line items" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dcfce7;strokeColor=#15803d;strokeWidth=1.6;fontSize=11;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2526" y="2084" width="241" height="121" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_r15" value="appears in sale" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dcfce7;strokeColor=#15803d;strokeWidth=1.6;fontSize=11;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2894" y="2016" width="241" height="121" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_r16" value="publishes" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dcfce7;strokeColor=#15803d;strokeWidth=1.6;fontSize=11;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1918" y="1357" width="241" height="121" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel_r17" value="creates" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#dcfce7;strokeColor=#15803d;strokeWidth=1.6;fontSize=11;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1534" y="1502" width="241" height="121" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_USER_0" value="user_id (PK)" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;fontStyle=4;" vertex="1" parent="1">
+          <mxGeometry x="995" y="1893" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_USER_1" value="full_name" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="851" y="1692" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_USER_2" value="email (UNIQUE)" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1255" y="1886" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_USER_3" value="password_hash" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1112" y="1810" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_USER_4" value="role" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1016" y="1617" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_USER_5" value="phone" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1275" y="1635" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_USER_6" value="status" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="843" y="1767" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_MALL_FLOOR_0" value="floor_id (PK)" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;fontStyle=4;" vertex="1" parent="1">
+          <mxGeometry x="2570" y="1006" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_MALL_FLOOR_1" value="floor_name" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2921" y="1285" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_MALL_FLOOR_2" value="floor_number" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2807" y="1168" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_MALL_FLOOR_3" value="zone" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2669" y="1087" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_COMMERCIAL_UNIT_0" value="unit_id (PK)" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;fontStyle=4;" vertex="1" parent="1">
+          <mxGeometry x="1792" y="1495" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_COMMERCIAL_UNIT_1" value="unit_number" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2234" y="1573" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_COMMERCIAL_UNIT_2" value="unit_type" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1715" y="1712" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_COMMERCIAL_UNIT_3" value="area_sqm" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2176" y="1660" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_COMMERCIAL_UNIT_4" value="base_rent" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2061" y="1736" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_COMMERCIAL_UNIT_5" value="status" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2165" y="1496" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_LEASE_CONTRACT_0" value="lease_id (PK)" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;fontStyle=4;" vertex="1" parent="1">
+          <mxGeometry x="1509" y="1136" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_LEASE_CONTRACT_1" value="start_date" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="988" y="1403" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_LEASE_CONTRACT_2" value="end_date" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1750" y="1016" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_LEASE_CONTRACT_3" value="monthly_rent" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1051" y="1253" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_LEASE_CONTRACT_4" value="deposit_amount" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1028" y="1328" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_LEASE_CONTRACT_5" value="status" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1489" y="1039" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_RENT_INVOICE_0" value="invoice_id (PK)" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;fontStyle=4;" vertex="1" parent="1">
+          <mxGeometry x="914" y="1135" width="271" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_RENT_INVOICE_1" value="billing_month" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1014" y="1039" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_RENT_INVOICE_2" value="rent_amount" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="735" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_RENT_INVOICE_3" value="utility_amount" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1454" y="790" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_RENT_INVOICE_4" value="total_amount" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="951" y="862" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_RENT_INVOICE_5" value="due_date" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="876" y="787" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_RENT_INVOICE_6" value="status" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1722" y="725" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_PAYMENT_0" value="payment_id (PK)" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;fontStyle=4;" vertex="1" parent="1">
+          <mxGeometry x="760" y="405" width="271" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_PAYMENT_1" value="payment_date" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1366" y="245" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_PAYMENT_2" value="amount" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1638" y="313" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_PAYMENT_3" value="payment_method" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="848" y="329" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_PAYMENT_4" value="transaction_reference (UNIQUE)" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1014" y="254" width="319" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_PAYMENT_5" value="payment_status" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1709" y="389" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_UTILITY_READING_0" value="reading_id (PK)" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;fontStyle=4;" vertex="1" parent="1">
+          <mxGeometry x="426" y="1118" width="271" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_UTILITY_READING_1" value="utility_type" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="272" y="837" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_UTILITY_READING_2" value="previous_reading" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="346" y="1042" width="271" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_UTILITY_READING_3" value="current_reading" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="505" y="686" width="271" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_UTILITY_READING_4" value="consumption" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="391" y="762" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_UTILITY_READING_5" value="reading_date" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="170" y="954" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_MAINTENANCE_TICKET_0" value="ticket_id (PK)" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;fontStyle=4;" vertex="1" parent="1">
+          <mxGeometry x="1506" y="2277" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_MAINTENANCE_TICKET_1" value="title" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1590" y="2358" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_MAINTENANCE_TICKET_2" value="description" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1849" y="2295" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_MAINTENANCE_TICKET_3" value="priority" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1244" y="2293" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_MAINTENANCE_TICKET_4" value="status" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="2214" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_MAINTENANCE_TICKET_5" value="created_at" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1696" y="2198" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_TECHNICIAN_0" value="technician_id (PK)" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;fontStyle=4;" vertex="1" parent="1">
+          <mxGeometry x="1226" y="2700" width="271" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_TECHNICIAN_1" value="full_name" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1386" y="2783" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_TECHNICIAN_2" value="phone" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1875" y="2708" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_TECHNICIAN_3" value="specialization" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1659" y="2784" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_TECHNICIAN_4" value="status" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1155" y="2624" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_MAINTENANCE_UPDATE_0" value="update_id (PK)" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;fontStyle=4;" vertex="1" parent="1">
+          <mxGeometry x="199" y="2159" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_MAINTENANCE_UPDATE_1" value="status" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="200" y="2018" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_MAINTENANCE_UPDATE_2" value="update_note" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="771" y="2261" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_MAINTENANCE_UPDATE_3" value="updated_at" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="682" y="2186" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_STORE_PRODUCT_0" value="product_id (PK)" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;fontStyle=4;" vertex="1" parent="1">
+          <mxGeometry x="3281" y="1856" width="271" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_STORE_PRODUCT_1" value="product_name" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2571" y="1517" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_STORE_PRODUCT_2" value="sku (UNIQUE)" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="3165" y="1943" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_STORE_PRODUCT_3" value="category" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2772" y="1594" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_STORE_PRODUCT_4" value="unit_price" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2693" y="1670" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_STORE_PRODUCT_5" value="stock_quantity" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2907" y="1868" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_STORE_PRODUCT_6" value="reorder_level" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="3027" y="1745" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_SALES_TRANSACTION_0" value="sale_id (PK)" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;fontStyle=4;" vertex="1" parent="1">
+          <mxGeometry x="2108" y="2298" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_SALES_TRANSACTION_1" value="sale_date" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2267" y="2222" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_SALES_TRANSACTION_2" value="payment_method" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2254" y="2072" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_SALES_TRANSACTION_3" value="total_amount" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1997" y="2220" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_SALES_TRANSACTION_DETAIL_0" value="sale_detail_id (PK)" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;fontStyle=4;" vertex="1" parent="1">
+          <mxGeometry x="2767" y="2336" width="271" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_SALES_TRANSACTION_DETAIL_1" value="quantity" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="3177" y="2291" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_SALES_TRANSACTION_DETAIL_2" value="unit_price_at_sale" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2379" y="2488" width="271" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_SALES_TRANSACTION_DETAIL_3" value="line_total" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2602" y="2412" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_PROMOTION_0" value="promotion_id (PK)" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;fontStyle=4;" vertex="1" parent="1">
+          <mxGeometry x="1767" y="1130" width="271" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_PROMOTION_1" value="title" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2346" y="1082" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_PROMOTION_2" value="discount_type" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2314" y="1196" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_PROMOTION_3" value="discount_value" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2055" y="1132" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_PROMOTION_4" value="start_date" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2235" y="960" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_PROMOTION_5" value="end_date" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2014" y="1035" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="attr_PROMOTION_6" value="status" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=1.2;fontSize=10;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="2198" y="1276" width="241" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r0_one" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_MALL_FLOOR" target="rel_r0">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r0_many" value="N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_r0" target="ent_COMMERCIAL_UNIT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r1_one" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_COMMERCIAL_UNIT" target="rel_r1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r1_many" value="N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_r1" target="ent_LEASE_CONTRACT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r2_one" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_USER" target="rel_r2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r2_many" value="N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_r2" target="ent_LEASE_CONTRACT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r3_one" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_LEASE_CONTRACT" target="rel_r3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r3_many" value="N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_r3" target="ent_RENT_INVOICE">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r4_one" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_RENT_INVOICE" target="rel_r4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r4_many" value="N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_r4" target="ent_PAYMENT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r5_one" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_RENT_INVOICE" target="rel_r5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r5_many" value="N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_r5" target="ent_UTILITY_READING">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r6_one" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_USER" target="rel_r6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r6_many" value="N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_r6" target="ent_MAINTENANCE_TICKET">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r7_one" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_COMMERCIAL_UNIT" target="rel_r7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r7_many" value="N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_r7" target="ent_MAINTENANCE_TICKET">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r8_one" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_TECHNICIAN" target="rel_r8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r8_many" value="N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_r8" target="ent_MAINTENANCE_TICKET">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r9_one" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_MAINTENANCE_TICKET" target="rel_r9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r9_many" value="N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_r9" target="ent_MAINTENANCE_UPDATE">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r10_one" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_USER" target="rel_r10">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r10_many" value="N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_r10" target="ent_MAINTENANCE_UPDATE">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r11_one" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_COMMERCIAL_UNIT" target="rel_r11">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r11_many" value="N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_r11" target="ent_STORE_PRODUCT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r12_one" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_COMMERCIAL_UNIT" target="rel_r12">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r12_many" value="N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_r12" target="ent_SALES_TRANSACTION">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r13_one" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_USER" target="rel_r13">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r13_many" value="N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_r13" target="ent_SALES_TRANSACTION">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r14_one" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_SALES_TRANSACTION" target="rel_r14">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r14_many" value="N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_r14" target="ent_SALES_TRANSACTION_DETAIL">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r15_one" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_STORE_PRODUCT" target="rel_r15">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r15_many" value="N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_r15" target="ent_SALES_TRANSACTION_DETAIL">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r16_one" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_COMMERCIAL_UNIT" target="rel_r16">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r16_many" value="N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_r16" target="ent_PROMOTION">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r17_one" value="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ent_USER" target="rel_r17">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_r17_many" value="N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.3;endArrow=none;startArrow=none;fontSize=13;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rel_r17" target="ent_PROMOTION">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_USER_0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_USER_0" target="ent_USER">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_USER_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_USER_1" target="ent_USER">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_USER_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_USER_2" target="ent_USER">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_USER_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_USER_3" target="ent_USER">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_USER_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_USER_4" target="ent_USER">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_USER_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_USER_5" target="ent_USER">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_USER_6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_USER_6" target="ent_USER">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_MALL_FLOOR_0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_MALL_FLOOR_0" target="ent_MALL_FLOOR">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_MALL_FLOOR_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_MALL_FLOOR_1" target="ent_MALL_FLOOR">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_MALL_FLOOR_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_MALL_FLOOR_2" target="ent_MALL_FLOOR">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_MALL_FLOOR_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_MALL_FLOOR_3" target="ent_MALL_FLOOR">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_COMMERCIAL_UNIT_0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_COMMERCIAL_UNIT_0" target="ent_COMMERCIAL_UNIT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_COMMERCIAL_UNIT_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_COMMERCIAL_UNIT_1" target="ent_COMMERCIAL_UNIT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_COMMERCIAL_UNIT_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_COMMERCIAL_UNIT_2" target="ent_COMMERCIAL_UNIT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_COMMERCIAL_UNIT_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_COMMERCIAL_UNIT_3" target="ent_COMMERCIAL_UNIT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_COMMERCIAL_UNIT_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_COMMERCIAL_UNIT_4" target="ent_COMMERCIAL_UNIT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_COMMERCIAL_UNIT_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_COMMERCIAL_UNIT_5" target="ent_COMMERCIAL_UNIT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_LEASE_CONTRACT_0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_LEASE_CONTRACT_0" target="ent_LEASE_CONTRACT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_LEASE_CONTRACT_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_LEASE_CONTRACT_1" target="ent_LEASE_CONTRACT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_LEASE_CONTRACT_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_LEASE_CONTRACT_2" target="ent_LEASE_CONTRACT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_LEASE_CONTRACT_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_LEASE_CONTRACT_3" target="ent_LEASE_CONTRACT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_LEASE_CONTRACT_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_LEASE_CONTRACT_4" target="ent_LEASE_CONTRACT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_LEASE_CONTRACT_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_LEASE_CONTRACT_5" target="ent_LEASE_CONTRACT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_RENT_INVOICE_0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_RENT_INVOICE_0" target="ent_RENT_INVOICE">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_RENT_INVOICE_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_RENT_INVOICE_1" target="ent_RENT_INVOICE">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_RENT_INVOICE_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_RENT_INVOICE_2" target="ent_RENT_INVOICE">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_RENT_INVOICE_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_RENT_INVOICE_3" target="ent_RENT_INVOICE">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_RENT_INVOICE_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_RENT_INVOICE_4" target="ent_RENT_INVOICE">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_RENT_INVOICE_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_RENT_INVOICE_5" target="ent_RENT_INVOICE">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_RENT_INVOICE_6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_RENT_INVOICE_6" target="ent_RENT_INVOICE">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_PAYMENT_0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_PAYMENT_0" target="ent_PAYMENT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_PAYMENT_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_PAYMENT_1" target="ent_PAYMENT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_PAYMENT_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_PAYMENT_2" target="ent_PAYMENT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_PAYMENT_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_PAYMENT_3" target="ent_PAYMENT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_PAYMENT_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_PAYMENT_4" target="ent_PAYMENT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_PAYMENT_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_PAYMENT_5" target="ent_PAYMENT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_UTILITY_READING_0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_UTILITY_READING_0" target="ent_UTILITY_READING">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_UTILITY_READING_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_UTILITY_READING_1" target="ent_UTILITY_READING">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_UTILITY_READING_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_UTILITY_READING_2" target="ent_UTILITY_READING">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_UTILITY_READING_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_UTILITY_READING_3" target="ent_UTILITY_READING">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_UTILITY_READING_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_UTILITY_READING_4" target="ent_UTILITY_READING">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_UTILITY_READING_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_UTILITY_READING_5" target="ent_UTILITY_READING">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_MAINTENANCE_TICKET_0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_MAINTENANCE_TICKET_0" target="ent_MAINTENANCE_TICKET">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_MAINTENANCE_TICKET_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_MAINTENANCE_TICKET_1" target="ent_MAINTENANCE_TICKET">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_MAINTENANCE_TICKET_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_MAINTENANCE_TICKET_2" target="ent_MAINTENANCE_TICKET">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_MAINTENANCE_TICKET_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_MAINTENANCE_TICKET_3" target="ent_MAINTENANCE_TICKET">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_MAINTENANCE_TICKET_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_MAINTENANCE_TICKET_4" target="ent_MAINTENANCE_TICKET">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_MAINTENANCE_TICKET_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_MAINTENANCE_TICKET_5" target="ent_MAINTENANCE_TICKET">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_TECHNICIAN_0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_TECHNICIAN_0" target="ent_TECHNICIAN">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_TECHNICIAN_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_TECHNICIAN_1" target="ent_TECHNICIAN">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_TECHNICIAN_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_TECHNICIAN_2" target="ent_TECHNICIAN">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_TECHNICIAN_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_TECHNICIAN_3" target="ent_TECHNICIAN">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_TECHNICIAN_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_TECHNICIAN_4" target="ent_TECHNICIAN">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_MAINTENANCE_UPDATE_0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_MAINTENANCE_UPDATE_0" target="ent_MAINTENANCE_UPDATE">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_MAINTENANCE_UPDATE_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_MAINTENANCE_UPDATE_1" target="ent_MAINTENANCE_UPDATE">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_MAINTENANCE_UPDATE_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_MAINTENANCE_UPDATE_2" target="ent_MAINTENANCE_UPDATE">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_MAINTENANCE_UPDATE_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_MAINTENANCE_UPDATE_3" target="ent_MAINTENANCE_UPDATE">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_STORE_PRODUCT_0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_STORE_PRODUCT_0" target="ent_STORE_PRODUCT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_STORE_PRODUCT_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_STORE_PRODUCT_1" target="ent_STORE_PRODUCT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_STORE_PRODUCT_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_STORE_PRODUCT_2" target="ent_STORE_PRODUCT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_STORE_PRODUCT_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_STORE_PRODUCT_3" target="ent_STORE_PRODUCT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_STORE_PRODUCT_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_STORE_PRODUCT_4" target="ent_STORE_PRODUCT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_STORE_PRODUCT_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_STORE_PRODUCT_5" target="ent_STORE_PRODUCT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_STORE_PRODUCT_6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_STORE_PRODUCT_6" target="ent_STORE_PRODUCT">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_SALES_TRANSACTION_0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_SALES_TRANSACTION_0" target="ent_SALES_TRANSACTION">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_SALES_TRANSACTION_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_SALES_TRANSACTION_1" target="ent_SALES_TRANSACTION">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_SALES_TRANSACTION_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_SALES_TRANSACTION_2" target="ent_SALES_TRANSACTION">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_SALES_TRANSACTION_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_SALES_TRANSACTION_3" target="ent_SALES_TRANSACTION">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_SALES_TRANSACTION_DETAIL_0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_SALES_TRANSACTION_DETAIL_0" target="ent_SALES_TRANSACTION_DETAIL">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_SALES_TRANSACTION_DETAIL_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_SALES_TRANSACTION_DETAIL_1" target="ent_SALES_TRANSACTION_DETAIL">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_SALES_TRANSACTION_DETAIL_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_SALES_TRANSACTION_DETAIL_2" target="ent_SALES_TRANSACTION_DETAIL">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_SALES_TRANSACTION_DETAIL_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_SALES_TRANSACTION_DETAIL_3" target="ent_SALES_TRANSACTION_DETAIL">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_PROMOTION_0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_PROMOTION_0" target="ent_PROMOTION">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_PROMOTION_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_PROMOTION_1" target="ent_PROMOTION">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_PROMOTION_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_PROMOTION_2" target="ent_PROMOTION">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_PROMOTION_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_PROMOTION_3" target="ent_PROMOTION">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_PROMOTION_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_PROMOTION_4" target="ent_PROMOTION">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_PROMOTION_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_PROMOTION_5" target="ent_PROMOTION">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_attr_PROMOTION_6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1;endArrow=none;startArrow=none;" edge="1" parent="1" source="attr_PROMOTION_6" target="ent_PROMOTION">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="erd_legend" value="Blue rectangles = Entities     Green diamonds = Relationships     Yellow ovals = Attributes     Underlined attributes = Primary Keys     1 / N = Cardinality" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=15;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="80" y="2867" width="3561" height="35" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

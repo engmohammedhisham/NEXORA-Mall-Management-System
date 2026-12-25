@@ -1,0 +1,175 @@
+@page
+@model Mall_Mangement_System.Pages.Tenant.StoreModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "My Store";
+}
+
+<div class="page-header">
+    <div>
+        <span class="page-kicker">TENANT PORTAL / MY STORE</span>
+        <h1>My Store</h1>
+        <p>Manage your store products and their prices.</p>
+    </div>
+    <div class="page-actions">
+        <button class="btn" type="button" data-print>Print Product Catalogue</button>
+        <a class="btn btn-primary" href="#addProductPanel">＋ Add Product</a>
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.StoreMessage))
+{
+    <div class="demo-banner">
+        <span class="demo-banner-icon">✓</span>
+        <span>@Model.StoreMessage</span>
+    </div>
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.StoreError))
+{
+    <div class="demo-banner">
+        <span class="demo-banner-icon">!</span>
+        <span>@Model.StoreError</span>
+    </div>
+}
+
+<section class="panel" id="addProductPanel">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">PRODUCT MANAGEMENT</span>
+            <h2>Add a Product</h2>
+        </div>
+        <span class="panel-subtitle">Only your active leased units are available</span>
+    </div>
+
+    @if (Model.Units.Count == 0)
+    {
+        <div class="demo-banner">
+            <span class="demo-banner-icon">i</span>
+            <span>No active store lease was found for this account.</span>
+        </div>
+    }
+    else
+    {
+        <form method="post" asp-page-handler="AddProduct">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;align-items:end;">
+                <div>
+                    <label for="NewProduct_UnitId">Store / Unit</label>
+                    <select id="NewProduct_UnitId" name="NewProduct.UnitId" class="form-control" required>
+                        @foreach (var unit in Model.Units)
+                        {
+                            if (unit.UnitId == Model.NewProduct.UnitId)
+                            {
+                                <option value="@unit.UnitId" selected>@unit.UnitNumber — @unit.UnitType</option>
+                            }
+                            else
+                            {
+                                <option value="@unit.UnitId">@unit.UnitNumber — @unit.UnitType</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div>
+                    <label for="NewProduct_ProductName">Product Name</label>
+                    <input id="NewProduct_ProductName" name="NewProduct.ProductName" value="@Model.NewProduct.ProductName" class="form-control" maxlength="120" required />
+                </div>
+
+                <div>
+                    <label for="NewProduct_Sku">SKU</label>
+                    <input id="NewProduct_Sku" name="NewProduct.Sku" value="@Model.NewProduct.Sku" class="form-control" maxlength="60" required />
+                </div>
+
+                <div>
+                    <label for="NewProduct_Category">Category</label>
+                    <input id="NewProduct_Category" name="NewProduct.Category" value="@Model.NewProduct.Category" class="form-control" maxlength="60" required />
+                </div>
+
+                <div>
+                    <label for="NewProduct_UnitPrice">Price (EGP)</label>
+                    <input id="NewProduct_UnitPrice" name="NewProduct.UnitPrice" value="@(Model.NewProduct.UnitPrice > 0 ? Model.NewProduct.UnitPrice.ToString("0.00", CultureInfo.InvariantCulture) : string.Empty)" type="number" min="0.01" step="0.01" class="form-control" required />
+                </div>
+
+                <div>
+                    <button class="btn btn-primary" type="submit">＋ Add Product</button>
+                </div>
+            </div>
+        </form>
+    }
+</section>
+
+<section class="panel" style="margin-top:18px;">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">PRODUCT CATALOGUE</span>
+            <h2>My Products</h2>
+        </div>
+        <span class="panel-subtitle">@Model.Products.Count products shown</span>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table" id="tenantProductsTable" data-search-table>
+            <thead>
+                <tr>
+                    <th>Product ID</th>
+                    <th>Product Name</th>
+                    <th>SKU</th>
+                    <th>Category</th>
+                    <th>Store / Unit</th>
+                    <th>Price (EGP)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model.Products.Count == 0)
+                {
+                    <tr>
+                        <td colspan="7" style="text-align:center;padding:24px;">No products have been added to your store yet.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var product in Model.Products)
+                    {
+                        var formId = $"editProduct_{product.ProductId}";
+                        <tr>
+                            <td>@product.ProductId</td>
+
+                            <td>
+                                <input form="@formId" type="text" name="productName" value="@product.ProductName" maxlength="120" class="form-control" required />
+                            </td>
+
+                            <td>
+                                <input form="@formId" type="text" name="sku" value="@product.Sku" maxlength="60" class="form-control" required />
+                            </td>
+
+                            <td>
+                                <input form="@formId" type="text" name="category" value="@product.Category" maxlength="60" class="form-control" required />
+                            </td>
+
+                            <td>@product.UnitNumber</td>
+
+                            <td>
+                                <input form="@formId" type="number" name="unitPrice" value="@product.UnitPrice.ToString("0.00", CultureInfo.InvariantCulture)" min="0.01" step="0.01" class="form-control" style="width:125px;" required />
+                            </td>
+
+                            <td>
+                                <form id="@formId" method="post" asp-page-handler="UpdateProduct">
+                                    <input type="hidden" name="productId" value="@product.ProductId" />
+                                    <button class="btn btn-soft" type="submit">Save</button>
+                                </form>
+
+                                <form method="post" asp-page-handler="DeleteProduct" onsubmit="return confirm('Are you sure you want to delete this product?');" style="margin-top:6px;">
+                                    <input type="hidden" name="productId" value="@product.ProductId" />
+                                    <button class="btn" type="submit">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

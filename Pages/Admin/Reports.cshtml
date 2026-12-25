@@ -1,0 +1,132 @@
+@page
+@model Mall_Mangement_System.Pages.Admin.ReportsModel
+
+@{
+    ViewData["Title"] = "Reports";
+}
+
+<div class="page-header">
+    <div>
+        <span class="page-kicker">MANAGEMENT ANALYTICS</span>
+        <h1>Reports & Insights</h1>
+        <p>A visual summary of occupancy, leasing, finance and mall operations.</p>
+    </div>
+    <div class="page-actions">
+        <button class="btn btn-primary" type="button" data-print>Print Reports</button>
+    </div>
+</div>
+
+<div class="demo-banner">
+    <span class="demo-banner-icon">i</span>
+    <span><strong>Database report:</strong> Summary values are calculated from the current records in MallManagementDB.</span>
+</div>
+
+<div class="metric-grid">
+    <article class="metric-card">
+        <div class="metric-card-top"><span>Commercial Units</span><span class="metric-icon">▦</span></div>
+        <strong class="metric-value">@Model.UnitCount</strong>
+        <small class="metric-caption">Database count</small>
+    </article>
+    <article class="metric-card">
+        <div class="metric-card-top"><span>Lease Contracts</span><span class="metric-icon">▣</span></div>
+        <strong class="metric-value">@Model.LeaseCount</strong>
+        <small class="metric-caption">Registered contracts</small>
+    </article>
+    <article class="metric-card">
+        <div class="metric-card-top"><span>Rent Invoices</span><span class="metric-icon">▧</span></div>
+        <strong class="metric-value">@Model.InvoiceCount</strong>
+        <small class="metric-caption">Generated invoices</small>
+    </article>
+    <article class="metric-card">
+        <div class="metric-card-top"><span>Maintenance Tickets</span><span class="metric-icon">⚙</span></div>
+        <strong class="metric-value">@Model.TicketCount</strong>
+        <small class="metric-caption">Registered tickets</small>
+    </article>
+</div>
+
+<div class="content-grid">
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <span class="section-eyebrow">UNIT OCCUPANCY</span>
+                <h2>Unit Status Distribution</h2>
+            </div>
+            <span class="panel-subtitle">Live database values</span>
+        </div>
+        <div class="report-bars">
+            <div class="report-bar-row">
+                <span>Occupied</span>
+                <div class="report-track"><div class="report-fill" style="width:@(Model.OccupiedPercent)%;"></div></div>
+                <strong>@Model.OccupiedPercent%</strong>
+            </div>
+            <div class="report-bar-row">
+                <span>Reserved</span>
+                <div class="report-track"><div class="report-fill" style="width:@(Model.ReservedPercent)%;"></div></div>
+                <strong>@Model.ReservedPercent%</strong>
+            </div>
+            <div class="report-bar-row">
+                <span>Available</span>
+                <div class="report-track"><div class="report-fill" style="width:@(Model.AvailablePercent)%;"></div></div>
+                <strong>@Model.AvailablePercent%</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <span class="section-eyebrow">FINANCIAL SNAPSHOT</span>
+                <h2>Collections Overview</h2>
+            </div>
+        </div>
+        <div class="info-list">
+            <div class="info-row"><span>Generated invoices</span><strong>@Model.InvoiceCount</strong></div>
+            <div class="info-row"><span>Recorded payments</span><strong>@Model.PaymentCount</strong></div>
+            <div class="info-row"><span>Pending invoices</span><strong>@Model.PendingInvoiceCount</strong></div>
+            <div class="info-row"><span>Overdue invoices</span><strong>@Model.OverdueInvoiceCount</strong></div>
+        </div>
+    </section>
+</div>
+
+<div class="content-grid">
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <span class="section-eyebrow">OPERATIONS</span>
+                <h2>Maintenance Workload</h2>
+            </div>
+        </div>
+        <div class="report-bars">
+            <div class="report-bar-row">
+                <span>Open</span>
+                <div class="report-track"><div class="report-fill" style="width:@(Model.OpenTicketPercent)%;"></div></div>
+                <strong>@Model.OpenTicketPercent%</strong>
+            </div>
+            <div class="report-bar-row">
+                <span>In Progress</span>
+                <div class="report-track"><div class="report-fill" style="width:@(Model.InProgressTicketPercent)%;"></div></div>
+                <strong>@Model.InProgressTicketPercent%</strong>
+            </div>
+            <div class="report-bar-row">
+                <span>Resolved</span>
+                <div class="report-track"><div class="report-fill" style="width:@(Model.ResolvedTicketPercent)%;"></div></div>
+                <strong>@Model.ResolvedTicketPercent%</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <span class="section-eyebrow">RETAIL</span>
+                <h2>Store Activity</h2>
+            </div>
+        </div>
+        <div class="info-list">
+            <div class="info-row"><span>Products in database</span><strong>@Model.ProductCount</strong></div>
+            <div class="info-row"><span>Sales transactions</span><strong>@Model.SaleCount</strong></div>
+            <div class="info-row"><span>Active promotions</span><strong>@Model.ActivePromotionCount</strong></div>
+            <div class="info-row"><span>Inventory view</span><strong>Available</strong></div>
+        </div>
+    </section>
+</div>

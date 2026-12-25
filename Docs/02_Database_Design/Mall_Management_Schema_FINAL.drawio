@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" agent="OpenAI" version="24.7.17">
+  <diagram id="schema_final_1" name="Relational Schema - Page 1">
+    <mxGraphModel dx="3200" dy="1900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3200" pageHeight="1900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="schema_page1_title" value="MALL MANAGEMENT SYSTEM — RELATIONAL SCHEMA" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=28;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="24" width="2900" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table0_header" value="USER" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=27;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="115" width="2900" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table0_field0" value="user_id (PK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="164" width="193" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table0_field1" value="full_name" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="278" y="164" width="166" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table0_field2" value="email (UNIQUE)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="444" y="164" width="239" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table0_field3" value="password_hash" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="683" y="164" width="236" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table0_field4" value="role" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="919" y="164" width="92" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table0_field5" value="phone" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1011" y="164" width="123" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table0_field6" value="status" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1134" y="164" width="121" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table1_header" value="MALL_FLOOR" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=27;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="450" width="2900" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table1_field0" value="floor_id (PK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="499" width="195" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table1_field1" value="floor_name" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="280" y="499" width="185" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table1_field2" value="floor_number" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="465" y="499" width="211" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table1_field3" value="zone" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="676" y="499" width="104" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table2_header" value="COMMERCIAL_UNIT" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=27;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="785" width="2900" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table2_field0" value="unit_id (PK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="834" width="187" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table2_field1" value="floor_id (FK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="272" y="834" width="195" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table2_field2" value="unit_number" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="467" y="834" width="203" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table2_field3" value="unit_type" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="670" y="834" width="161" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table2_field4" value="area_sqm" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="831" y="834" width="166" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table2_field5" value="base_rent" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="997" y="834" width="167" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table2_field6" value="status" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1164" y="834" width="121" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table3_header" value="LEASE_CONTRACT" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=27;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="1120" width="2900" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table3_field0" value="lease_id (PK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="1169" width="205" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table3_field1" value="unit_id (FK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="290" y="1169" width="186" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table3_field2" value="tenant_user_id (FK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="476" y="1169" width="287" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table3_field3" value="start_date" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="763" y="1169" width="172" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table3_field4" value="end_date" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="935" y="1169" width="160" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table3_field5" value="monthly_rent" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1095" y="1169" width="211" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table3_field6" value="deposit_amount" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1306" y="1169" width="246" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table3_field7" value="status" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1552" y="1169" width="121" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table4_header" value="RENT_INVOICE" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=27;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="1455" width="2900" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table4_field0" value="invoice_id (PK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="1504" width="228" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table4_field1" value="lease_id (FK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="313" y="1504" width="204" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table4_field2" value="billing_month" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="517" y="1504" width="214" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table4_field3" value="rent_amount" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="731" y="1504" width="204" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table4_field4" value="utility_amount" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="935" y="1504" width="225" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table4_field5" value="total_amount" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="1504" width="211" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table4_field6" value="due_date" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1371" y="1504" width="160" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_table4_field7" value="status" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1531" y="1504" width="121" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page1_footer" value="PK = Primary Key     |     FK = Foreign Key     |     UNIQUE = Unique attribute     |     nullable = optional value" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=16;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="85" y="1800" width="2900" height="40" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="schema_final_2" name="Relational Schema - Page 2">
+    <mxGraphModel dx="3200" dy="1900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3200" pageHeight="1900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="schema_page2_title" value="MALL MANAGEMENT SYSTEM — RELATIONAL SCHEMA" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=28;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="24" width="2900" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table0_header" value="PAYMENT" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=27;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="115" width="2900" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table0_field0" value="payment_id (PK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="164" width="250" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table0_field1" value="invoice_id (FK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="335" y="164" width="227" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table0_field2" value="payment_date" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="562" y="164" width="225" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table0_field3" value="amount" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="787" y="164" width="141" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table0_field4" value="payment_method" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="928" y="164" width="265" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table0_field5" value="transaction_reference (UNIQUE)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1193" y="164" width="443" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table0_field6" value="payment_status" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1636" y="164" width="245" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table1_header" value="UTILITY_READING" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=27;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="450" width="2900" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table1_field0" value="reading_id (PK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="499" width="234" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table1_field1" value="invoice_id (FK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="319" y="499" width="227" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table1_field2" value="utility_type" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="546" y="499" width="184" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table1_field3" value="previous_reading" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="730" y="499" width="259" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table1_field4" value="current_reading" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="989" y="499" width="242" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table1_field5" value="consumption" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1231" y="499" width="206" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table1_field6" value="reading_date" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1437" y="499" width="208" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table2_header" value="MAINTENANCE_TICKET" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=27;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="785" width="2900" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table2_field0" value="ticket_id (PK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="834" width="208" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table2_field1" value="unit_id (FK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="293" y="834" width="186" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table2_field2" value="submitted_by_user_id (FK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="479" y="834" width="375" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table2_field3" value="technician_id (FK, nullable)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="854" y="834" width="382" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table2_field4" value="title" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1236" y="834" width="93" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table2_field5" value="description" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1329" y="834" width="184" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table2_field6" value="priority" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1513" y="834" width="135" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table2_field7" value="status" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1648" y="834" width="121" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table2_field8" value="created_at" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1769" y="834" width="177" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table3_header" value="TECHNICIAN" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=27;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="1120" width="2900" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table3_field0" value="technician_id (PK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="1169" width="268" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table3_field1" value="full_name" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="353" y="1169" width="166" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table3_field2" value="phone" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="519" y="1169" width="123" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table3_field3" value="specialization" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="642" y="1169" width="215" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table3_field4" value="status" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="857" y="1169" width="121" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table4_header" value="MAINTENANCE_UPDATE" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=27;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="1455" width="2900" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table4_field0" value="update_id (PK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="1504" width="227" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table4_field1" value="ticket_id (FK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="312" y="1504" width="207" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table4_field2" value="updated_by_user_id (FK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="519" y="1504" width="352" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table4_field3" value="status" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="871" y="1504" width="121" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table4_field4" value="update_note" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="992" y="1504" width="201" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_table4_field5" value="updated_at" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1193" y="1504" width="186" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page2_footer" value="PK = Primary Key     |     FK = Foreign Key     |     UNIQUE = Unique attribute     |     nullable = optional value" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=16;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="85" y="1800" width="2900" height="40" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="schema_final_3" name="Relational Schema - Page 3">
+    <mxGraphModel dx="3200" dy="1900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3200" pageHeight="1900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="schema_page3_title" value="MALL MANAGEMENT SYSTEM — RELATIONAL SCHEMA" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=28;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="24" width="2900" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table0_header" value="STORE_PRODUCT" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=27;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="115" width="2900" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table0_field0" value="product_id (PK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="164" width="235" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table0_field1" value="unit_id (FK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="320" y="164" width="186" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table0_field2" value="product_name" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="506" y="164" width="224" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table0_field3" value="sku (UNIQUE)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="730" y="164" width="213" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table0_field4" value="category" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="943" y="164" width="155" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table0_field5" value="unit_price" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1098" y="164" width="168" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table0_field6" value="stock_quantity" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1266" y="164" width="228" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table0_field7" value="reorder_level" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1494" y="164" width="208" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table1_header" value="SALES_TRANSACTION" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=27;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="450" width="2900" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table1_field0" value="sale_id (PK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="499" width="189" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table1_field1" value="unit_id (FK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="274" y="499" width="186" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table1_field2" value="recorded_by_user_id (FK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="460" y="499" width="359" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table1_field3" value="sale_date" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="819" y="499" width="164" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table1_field4" value="payment_method" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="983" y="499" width="265" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table1_field5" value="total_amount" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1248" y="499" width="211" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table2_header" value="SALES_TRANSACTION_DETAIL" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=27;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="785" width="2900" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table2_field0" value="sale_detail_id (PK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="834" width="272" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table2_field1" value="sale_id (FK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="357" y="834" width="189" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table2_field2" value="product_id (FK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="546" y="834" width="234" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table2_field3" value="quantity" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="780" y="834" width="149" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table2_field4" value="unit_price_at_sale" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="929" y="834" width="268" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table2_field5" value="line_total" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1197" y="834" width="159" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table3_header" value="PROMOTION" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=27;fontStyle=1;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="1120" width="2900" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table3_field0" value="promotion_id (PK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="85" y="1169" width="267" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table3_field1" value="unit_id (FK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="352" y="1169" width="186" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table3_field2" value="created_by_user_id (FK)" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="538" y="1169" width="343" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table3_field3" value="title" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="881" y="1169" width="93" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table3_field4" value="discount_type" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="974" y="1169" width="219" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table3_field5" value="discount_value" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1193" y="1169" width="232" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table3_field6" value="start_date" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1425" y="1169" width="172" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table3_field7" value="end_date" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1597" y="1169" width="160" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_table3_field8" value="status" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#e3e3e3;strokeColor=#222222;strokeWidth=1.5;fontSize=19;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1757" y="1169" width="121" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="schema_page3_footer" value="PK = Primary Key     |     FK = Foreign Key     |     UNIQUE = Unique attribute     |     nullable = optional value" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=16;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="85" y="1800" width="2900" height="40" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,41 @@
+﻿
+.nexora-logout-form {
+    margin-left: 8px;
+    display: flex;
+    align-items: center
+}
+
+.nexora-logout-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 13px;
+    background: transparent;
+    border: 1px solid rgba(215,181,109,.35);
+    border-radius: 9px;
+    color: inherit;
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background .2s,border-color .2s,color .2s
+}
+
+    .nexora-logout-button:hover {
+        background: rgba(215,181,109,.12);
+        border-color: #d7b56d;
+        color: #d7b56d
+    }
+
+    .nexora-logout-button span:first-child {
+        font-size: 17px
+    }
+
+@media(max-width:650px) {
+    .nexora-logout-button {
+        padding: 9px
+    }
+
+        .nexora-logout-button span:last-child {
+            display: none
+        }
+}

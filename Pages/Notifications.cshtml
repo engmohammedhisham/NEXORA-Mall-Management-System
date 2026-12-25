@@ -1,0 +1,168 @@
+﻿@page
+@model Mall_Mangement_System.Pages.NotificationsModel
+
+@{
+    ViewData["Title"] = "Notifications";
+}
+
+<div class="page-header">
+    <div>
+        <span class="page-kicker">MANAGEMENT / ALERT CENTER</span>
+        <h1>Notifications & Alerts</h1>
+        <p>Monitor important mall activities and operational alerts.</p>
+    </div>
+
+    <div class="page-actions">
+        <button class="btn btn-soft"
+                type="button"
+                data-mark-all-notifications-read="">
+            Mark all as read
+        </button>
+
+        <button class="btn"
+                type="button"
+                data-print="">
+            Print Notifications
+        </button>
+    </div>
+</div>
+
+<div class="metric-grid">
+
+    <article class="metric-card">
+        <div class="metric-card-top">
+            <span>Total Notifications</span>
+        </div>
+        <strong class="metric-value">
+            @Model.Notifications.Count
+        </strong>
+        <small class="metric-caption">Current alerts</small>
+    </article>
+
+    <article class="metric-card">
+        <div class="metric-card-top">
+            <span>Urgent</span>
+        </div>
+        <strong class="metric-value">@Model.UrgentCount</strong>
+        <small class="metric-caption">Need immediate attention</small>
+    </article>
+
+    <article class="metric-card">
+        <div class="metric-card-top">
+            <span>Warnings</span>
+        </div>
+        <strong class="metric-value">@Model.WarningCount</strong>
+        <small class="metric-caption">Require follow-up</small>
+    </article>
+
+    <article class="metric-card">
+        <div class="metric-card-top">
+            <span>Successful Payments</span>
+        </div>
+        <strong class="metric-value">@Model.SuccessCount</strong>
+        <small class="metric-caption">Payment confirmations</small>
+    </article>
+
+    <article class="metric-card">
+        <div class="metric-card-top">
+            <span>Unread Notifications</span>
+        </div>
+        <strong class="metric-value"
+                data-admin-unread-page-count="">
+            —
+        </strong>
+        <small class="metric-caption">Not yet reviewed</small>
+    </article>
+
+</div>
+
+<section class="panel" style="margin-top:18px">
+
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">MALL ACTIVITY</span>
+            <h2>Recent Notifications</h2>
+        </div>
+
+        <span class="panel-subtitle">
+            @Model.Notifications.Count alerts
+        </span>
+    </div>
+
+    @if (!Model.Notifications.Any())
+    {
+        <div class="empty-state">
+            No notifications available at the moment.
+        </div>
+    }
+    else
+    {
+        <div class="table-wrap">
+
+            <table class="data-table">
+
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Notification</th>
+                        <th>Date</th>
+                        <th>Reference</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model.Notifications)
+                    {
+                        var css = item.Severity switch
+                        {
+                            "Urgent" => "status-overdue",
+                            "Warning" => "status-pending",
+                            "Success" => "status-paid",
+                            _ => ""
+                        };
+
+                        <tr data-notification-row=""
+                            data-notification-key="@item.Key">
+
+                            <td>@item.Category</td>
+
+                            <td>
+                                <span class="status-pill @css">
+                                    @item.Severity
+                                </span>
+                            </td>
+
+                            <td>
+                                <strong>@item.Title</strong>
+                                <br />
+                                <small>@item.Message</small>
+                            </td>
+
+                            <td data-no-translate="">
+                                @item.OccurredAt.ToString("dd MMM yyyy HH:mm")
+                            </td>
+
+                            <td>@item.Reference</td>
+
+                            <td>
+                                <a class="btn btn-soft"
+                                   href="@item.TargetPage"
+                                   data-mark-notification-read="@item.Key">
+                                    View
+                                </a>
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</section>

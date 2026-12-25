@@ -1,0 +1,194 @@
+@page
+@model Mall_Mangement_System.Pages.Tenant.PromotionsModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "My Promotions";
+}
+
+<div class="page-header">
+    <div>
+        <span class="page-kicker">TENANT PORTAL / PROMOTIONS</span>
+        <h1>My Promotions</h1>
+        <p>Create and manage promotional campaigns for your leased stores.</p>
+    </div>
+    <div class="page-actions">
+        <button class="btn" type="button" data-print>Print Promotions</button>
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.StoreMessage))
+{
+    <div class="demo-banner">
+        <span class="demo-banner-icon">✓</span>
+        <span>@Model.StoreMessage</span>
+    </div>
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.StoreError))
+{
+    <div class="demo-banner">
+        <span class="demo-banner-icon">!</span>
+        <span>@Model.StoreError</span>
+    </div>
+}
+
+<section class="panel">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">NEW CAMPAIGN</span>
+            <h2>Create Promotion</h2>
+        </div>
+    </div>
+
+    @if (Model.Units.Count == 0)
+    {
+        <p>No active leased units were found for this account.</p>
+    }
+    else
+    {
+        <form method="post" asp-page-handler="Add">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;align-items:end;">
+
+                <div>
+                    <label>Store / Unit</label>
+                    <select asp-for="NewPromotion.UnitId" class="form-control" required>
+                        @foreach (var unit in Model.Units)
+                        {
+                            <option value="@unit.UnitId">@unit.UnitNumber — @unit.UnitType</option>
+                        }
+                    </select>
+                </div>
+
+                <div>
+                    <label>Promotion Title</label>
+                    <input asp-for="NewPromotion.Title" class="form-control" maxlength="120" required />
+                </div>
+
+                <div>
+                    <label>Discount Type</label>
+                    <select asp-for="NewPromotion.DiscountType" class="form-control">
+                        <option value="Percentage">Percentage (%)</option>
+                        <option value="Fixed Amount">Fixed Amount (EGP)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Discount Value</label>
+                    <input asp-for="NewPromotion.DiscountValue" type="number"
+                           min="0.01" max="100" step="0.01" class="form-control" required />
+                </div>
+
+                <div>
+                    <label>Start Date</label>
+                    <input asp-for="NewPromotion.StartDate" type="date" class="form-control" required />
+                </div>
+
+                <div>
+                    <label>End Date</label>
+                    <input asp-for="NewPromotion.EndDate" type="date" class="form-control" required />
+                </div>
+
+                <div>
+                    <button class="btn btn-primary" type="submit">＋ Create Promotion</button>
+                </div>
+            </div>
+        </form>
+    }
+</section>
+
+<section class="panel" style="margin-top:18px;">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">CAMPAIGN MANAGEMENT</span>
+            <h2>My Campaigns</h2>
+        </div>
+        <span class="panel-subtitle">@Model.Promotions.Count promotions</span>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table" data-search-table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Unit</th>
+                    <th>Discount</th>
+                    <th>Value</th>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Promotions.Count == 0)
+                {
+                    <tr>
+                        <td colspan="9" style="text-align:center;padding:24px;">
+                            No promotions have been created yet.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var promotion in Model.Promotions)
+                    {
+                        var formId = $"promotion_{promotion.PromotionId}";
+
+                        <tr>
+                            <td>@promotion.PromotionId</td>
+
+                            <td>
+                                <input form="@formId" name="title"
+                                       value="@promotion.Title" class="form-control"
+                                       maxlength="120" required />
+                            </td>
+
+                            <td>@promotion.UnitNumber</td>
+
+                            <td>
+                                <select form="@formId" name="discountType" class="form-control">
+                                    <option value="Percentage" selected="@(promotion.DiscountType == "Percentage")">Percentage</option>
+                                    <option value="Fixed Amount" selected="@(promotion.DiscountType == "Fixed Amount")">Fixed Amount</option>
+                                </select>
+                            </td>
+
+                            <td>
+                                <input form="@formId" name="discountValue" type="number"
+                                       value="@promotion.DiscountValue.ToString("0.00", CultureInfo.InvariantCulture)"
+                                       min="0.01" step="0.01" class="form-control" required />
+                            </td>
+
+                            <td>
+                                <input form="@formId" name="startDate" type="date"
+                                       value="@promotion.StartDate" class="form-control" required />
+                            </td>
+
+                            <td>
+                                <input form="@formId" name="endDate" type="date"
+                                       value="@promotion.EndDate" class="form-control" required />
+                            </td>
+
+                            <td>@promotion.Status</td>
+
+                            <td>
+                                <form id="@formId" method="post" asp-page-handler="Update">
+                                    <input type="hidden" name="promotionId" value="@promotion.PromotionId" />
+                                    <button class="btn btn-soft" type="submit">Save</button>
+                                </form>
+
+                                <form method="post" asp-page-handler="Delete"
+                                      onsubmit="return confirm('Delete this promotion?');"
+                                      style="margin-top:6px;">
+                                    <input type="hidden" name="promotionId" value="@promotion.PromotionId" />
+                                    <button class="btn" type="submit">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

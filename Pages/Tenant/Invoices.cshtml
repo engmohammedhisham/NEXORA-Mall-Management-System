@@ -1,0 +1,148 @@
+@page
+@model Mall_Mangement_System.Pages.Tenant.InvoicesModel
+
+@{
+    ViewData["Title"] = "My Invoices";
+}
+
+<div class="page-header">
+    <div>
+        <span class="page-kicker">TENANT PORTAL / FINANCE</span>
+        <h1>My Invoices</h1>
+        <p>View your rental invoices and payment history.</p>
+    </div>
+    <div class="page-actions">
+        <button class="btn" type="button" data-print>Print Statement</button>
+    </div>
+</div>
+
+<div class="demo-banner">
+    <span class="demo-banner-icon">i</span>
+    <span>Your invoices and payments are retrieved directly from SQL Server. Contact mall management for payment confirmation.</span>
+</div>
+
+<div class="metric-grid">
+    <article class="metric-card">
+        <span>Total Invoices</span>
+        <strong class="metric-value">@Model.Invoices.Count</strong>
+        <small>Registered invoices</small>
+    </article>
+
+    <article class="metric-card">
+        <span>Total Billed</span>
+        <strong class="metric-value">EGP @Model.TotalBilled.ToString("N2")</strong>
+        <small>Total invoice value</small>
+    </article>
+
+    <article class="metric-card">
+        <span>Paid Invoices</span>
+        <strong class="metric-value">@Model.PaidInvoices</strong>
+        <small>Confirmed paid invoices</small>
+    </article>
+</div>
+
+<section class="panel" style="margin-top:18px">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">RENT & UTILITIES</span>
+            <h2>My Invoices</h2>
+        </div>
+        <span class="panel-subtitle">@Model.Invoices.Count invoices</span>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table" data-search-table>
+            <thead>
+                <tr>
+                    <th>Invoice ID</th>
+                    <th>Unit</th>
+                    <th>Billing Month</th>
+                    <th>Rent</th>
+                    <th>Utilities</th>
+                    <th>Total</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Invoices.Count == 0)
+                {
+                    <tr>
+                        <td colspan="8" style="text-align:center;padding:24px">
+                            No invoices found.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var invoice in Model.Invoices)
+                    {
+                        <tr>
+                            <td>#@invoice.InvoiceId</td>
+                            <td>@invoice.UnitNumber</td>
+                            <td>@invoice.BillingMonth</td>
+                            <td>EGP @invoice.RentAmount.ToString("N2")</td>
+                            <td>EGP @invoice.UtilityAmount.ToString("N2")</td>
+                            <td><strong>EGP @invoice.TotalAmount.ToString("N2")</strong></td>
+                            <td>@invoice.DueDate</td>
+                            <td>
+                                <span class="status-pill status-@invoice.Status.ToLower().Replace(" ", "-")">
+                                    @invoice.Status
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel" style="margin-top:18px">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">FINANCIAL RECORDS</span>
+            <h2>Payment History</h2>
+        </div>
+        <span class="panel-subtitle">@Model.Payments.Count payments</span>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table" data-search-table>
+            <thead>
+                <tr>
+                    <th>Payment ID</th>
+                    <th>Invoice ID</th>
+                    <th>Payment Date</th>
+                    <th>Payment Method</th>
+                    <th>Amount</th>
+                    <th>Payment Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Payments.Count == 0)
+                {
+                    <tr>
+                        <td colspan="6" style="text-align:center;padding:24px">
+                            No payment records found.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var payment in Model.Payments)
+                    {
+                        <tr>
+                            <td>#@payment.PaymentId</td>
+                            <td>#@payment.InvoiceId</td>
+                            <td>@payment.PaymentDate</td>
+                            <td>@payment.PaymentMethod</td>
+                            <td><strong>EGP @payment.Amount.ToString("N2")</strong></td>
+                            <td>@payment.PaymentStatus</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

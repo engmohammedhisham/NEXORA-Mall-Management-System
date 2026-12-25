@@ -1,0 +1,127 @@
+@page
+@model Mall_Mangement_System.Pages.Tenant.LeaseModel
+
+@{
+    ViewData["Title"] = "My Lease";
+}
+
+<div class="page-header">
+    <div>
+        <span class="page-kicker">TENANT PORTAL / LEASING</span>
+        <h1>My Lease Agreements</h1>
+        <p>View your rental agreements and contract details.</p>
+    </div>
+    <div class="page-actions">
+        <button class="btn" type="button" data-print>Print Contracts</button>
+    </div>
+</div>
+
+<div class="demo-banner">
+    <span class="demo-banner-icon">i</span>
+    <span>Your lease information is retrieved directly from SQL Server. Contact mall management for contract amendments or renewals.</span>
+</div>
+
+<div class="metric-grid">
+    <article class="metric-card">
+        <span>Total Contracts</span>
+        <strong class="metric-value">@Model.Leases.Count</strong>
+        <small>Registered agreements</small>
+    </article>
+
+    <article class="metric-card">
+        <span>Active Contracts</span>
+        <strong class="metric-value">@Model.ActiveCount</strong>
+        <small>Currently active</small>
+    </article>
+
+    <article class="metric-card">
+        <span>Monthly Rent</span>
+        <strong class="metric-value">EGP @Model.MonthlyRent.ToString("N2")</strong>
+        <small>Combined active rent</small>
+    </article>
+</div>
+
+<section class="panel" style="margin-top:18px">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">LEASE DIRECTORY</span>
+            <h2>My Contracts</h2>
+        </div>
+        <span class="panel-subtitle">@Model.Leases.Count contracts</span>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table" data-search-table>
+            <thead>
+                <tr>
+                    <th>Contract ID</th>
+                    <th>Unit</th>
+                    <th>Unit Type</th>
+                    <th>Floor</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Monthly Rent</th>
+                    <th>Deposit</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Leases.Count == 0)
+                {
+                    <tr>
+                        <td colspan="9" style="text-align:center;padding:25px">
+                            No lease agreements found.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var lease in Model.Leases)
+                    {
+                        <tr>
+                            <td>#@lease.LeaseId</td>
+                            <td><strong>@lease.UnitNumber</strong></td>
+                            <td>@lease.UnitType</td>
+                            <td>@lease.FloorName</td>
+                            <td>@lease.StartDate</td>
+                            <td>@lease.EndDate</td>
+                            <td>EGP @lease.MonthlyRent.ToString("N2")</td>
+                            <td>EGP @lease.DepositAmount.ToString("N2")</td>
+                            <td><strong>@lease.Status</strong></td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel" style="margin-top:18px">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">CONTRACT INFORMATION</span>
+            <h2>Agreement Details</h2>
+        </div>
+    </div>
+
+    @foreach (var lease in Model.Leases)
+    {
+        <details style="padding:15px;border-bottom:1px solid var(--border-color)">
+            <summary>
+                Contract #@lease.LeaseId — Unit @lease.UnitNumber
+            </summary>
+
+            <div style="display:grid;gap:12px;margin-top:16px">
+                <p><strong>Tenant:</strong> @lease.TenantName</p>
+                <p><strong>Unit:</strong> @lease.UnitNumber</p>
+                <p><strong>Floor:</strong> @lease.FloorName</p>
+                <p><strong>Type:</strong> @lease.UnitType</p>
+                <p><strong>Start:</strong> @lease.StartDate</p>
+                <p><strong>End:</strong> @lease.EndDate</p>
+                <p><strong>Monthly Rent:</strong> EGP @lease.MonthlyRent.ToString("N2")</p>
+                <p><strong>Security Deposit:</strong> EGP @lease.DepositAmount.ToString("N2")</p>
+                <p><strong>Status:</strong> @lease.Status</p>
+            </div>
+        </details>
+    }
+</section>

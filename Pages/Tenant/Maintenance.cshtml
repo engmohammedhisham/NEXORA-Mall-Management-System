@@ -1,0 +1,178 @@
+@page
+@model Mall_Mangement_System.Pages.Tenant.MaintenanceModel
+
+@{
+    ViewData["Title"] = "Maintenance";
+    int active = Model.Requests.Count(x =>
+        x.Status is "Open" or "Assigned" or "In Progress");
+    int resolved = Model.Requests.Count(x => x.Status == "Resolved");
+}
+
+<div class="page-header">
+    <div>
+        <span class="page-kicker">TENANT PORTAL / MAINTENANCE</span>
+        <h1>Maintenance Requests</h1>
+        <p>Submit and track your store maintenance requests.</p>
+    </div>
+    <div class="page-actions">
+        <button class="btn" type="button" data-print>Print</button>
+        <a href="#newRequest" class="btn btn-primary">＋ New Request</a>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.StoreMessage))
+{
+    <div class="demo-banner">✓ @Model.StoreMessage</div>
+}
+@if (!string.IsNullOrEmpty(Model.StoreError))
+{
+    <div class="demo-banner">! @Model.StoreError</div>
+}
+
+<div class="metric-grid">
+    <article class="metric-card">
+        <span>Total Requests</span>
+        <strong class="metric-value">@Model.Requests.Count</strong>
+    </article>
+    <article class="metric-card">
+        <span>In Progress</span>
+        <strong class="metric-value">@active</strong>
+    </article>
+    <article class="metric-card">
+        <span>Resolved</span>
+        <strong class="metric-value">@resolved</strong>
+    </article>
+</div>
+
+<section class="panel" id="newRequest" style="margin-top:18px">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">SUBMIT REQUEST</span>
+            <h2>New Maintenance Request</h2>
+        </div>
+    </div>
+
+    @if (Model.Units.Count == 0)
+    {
+        <p>No active leased units found.</p>
+    }
+    else
+    {
+        <form method="post" asp-page-handler="Submit">
+            <div style="display:grid;gap:14px">
+
+                <div>
+                    <label asp-for="NewRequest.UnitId">Store / Unit</label>
+                    <select asp-for="NewRequest.UnitId" class="form-control">
+                        @foreach (var unit in Model.Units)
+                        {
+                            <option value="@unit.UnitId">
+                                @unit.UnitNumber - @unit.UnitType
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div>
+                    <label asp-for="NewRequest.Title">Request Title</label>
+                    <input asp-for="NewRequest.Title" class="form-control"
+                           placeholder="Example: Air conditioning problem" />
+                </div>
+
+                <div>
+                    <label asp-for="NewRequest.Priority">Priority</label>
+                    <select asp-for="NewRequest.Priority" class="form-control">
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label asp-for="NewRequest.Description">Description</label>
+                    <textarea asp-for="NewRequest.Description"
+                              class="form-control" rows="4"
+                              placeholder="Describe the problem..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Submit Request
+                </button>
+            </div>
+        </form>
+    }
+</section>
+
+<section class="panel" style="margin-top:18px">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">REQUEST HISTORY</span>
+            <h2>My Requests</h2>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table" data-search-table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Unit</th>
+                    <th>Request</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Technician</th>
+                    <th>Date</th>
+                    <th>Updates</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model.Requests.Count == 0)
+                {
+                    <tr>
+                        <td colspan="8">No maintenance requests found.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var request in Model.Requests)
+                    {
+                        var history = Model.Updates
+                            .Where(x => x.TicketId == request.TicketId).ToList();
+
+                        <tr>
+                            <td>#@request.TicketId</td>
+                            <td>@request.UnitNumber</td>
+                            <td>@request.Title</td>
+                            <td>@request.Priority</td>
+                            <td><strong>@request.Status</strong></td>
+                            <td>@request.TechnicianName</td>
+                            <td>@request.CreatedAt</td>
+                            <td>
+                                <details>
+                                    <summary>View (@history.Count)</summary>
+
+                                    <p>
+                                        <strong>Description:</strong>
+                                        @request.Description
+                                    </p>
+
+                                    @foreach (var update in history)
+                                    {
+                                        <div style="padding:8px;border-bottom:1px solid #ddd">
+                                            <strong>@update.Status</strong>
+                                            <p>@update.UpdateNote</p>
+                                            <small>
+                                                @update.UpdatedAt - @update.UpdatedBy
+                                            </small>
+                                        </div>
+                                    }
+                                </details>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

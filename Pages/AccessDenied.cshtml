@@ -1,0 +1,375 @@
+﻿@page
+@model Mall_Mangement_System.Pages.AccessDeniedModel
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Access Denied";
+
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var isAdmin = User.IsInRole("Mall Administrator");
+    var isTenant = User.IsInRole("Store Manager/Tenant");
+
+    var dashboardUrl = isAdmin
+        ? "/Admin/Index"
+        : isTenant
+            ? "/Tenant"
+            : isAuthenticated
+                ? "/"
+                : "/SignIn";
+
+    var dashboardLabel = isAdmin
+        ? "Return to Admin Dashboard →"
+        : isTenant
+            ? "Return to My Dashboard →"
+            : isAuthenticated
+                ? "Return to Welcome →"
+                : "Go to Sign In →";
+}
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-language="en">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Access Denied | NEXORA MALL</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #090e19;
+            color: #f4f5f8;
+            font-family: 'Inter', Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px;
+        }
+
+        .access-container {
+            width: 100%;
+            max-width: 1268px;
+            min-height: 730px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            background: #101e30;
+            border: 1px solid #304052;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0,0,0,.35);
+        }
+
+        .left-panel {
+            padding: 58px;
+            background: linear-gradient(145deg, #14243b, #091523);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .left-panel::after {
+                content: "";
+                position: absolute;
+                width: 440px;
+                height: 440px;
+                border: 1px solid rgba(215,185,120,.15);
+                border-radius: 50%;
+                right: -160px;
+                bottom: -180px;
+                box-shadow: 0 0 0 45px rgba(215,185,120,.025);
+            }
+
+        .brand {
+            color: #f0d89e;
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: 5px;
+        }
+
+            .brand small {
+                display: block;
+                font-size: 9px;
+                letter-spacing: 8px;
+                margin-top: 5px;
+            }
+
+        .eyebrow {
+            color: #dfbf7c;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .headline {
+            font-size: clamp(48px, 5vw, 65px);
+            line-height: 1.08;
+            font-weight: 800;
+            margin: 25px 0;
+        }
+
+            .headline span {
+                color: #f0d99e;
+            }
+
+        .description {
+            color: #aebaca;
+            font-size: 15px;
+            line-height: 2;
+            max-width: 470px;
+        }
+
+        .left-footer {
+            color: #91a0b2;
+            font-size: 9px;
+            letter-spacing: 2px;
+        }
+
+        .right-panel {
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #101e30;
+        }
+
+        .error-code {
+            color: #e1c17e;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-bottom: 17px;
+        }
+
+        .right-panel h2 {
+            font-size: 35px;
+            margin: 0 0 10px;
+            font-weight: 800;
+        }
+
+        .right-panel p {
+            color: #aab6c6;
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .primary-button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            min-height: 55px;
+            padding: 15px;
+            border-radius: 12px;
+            background: linear-gradient(100deg, #cda65f, #f1dda5);
+            color: #101521;
+            font-size: 13px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: .2s;
+            text-align: center;
+        }
+
+            .primary-button:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 25px rgba(210,175,100,.2);
+            }
+
+        .secondary-button {
+            display: block;
+            width: 100%;
+            margin-top: 13px;
+            padding: 13px;
+            border: 1px solid #33465c;
+            border-radius: 10px;
+            background: transparent;
+            color: #b8c3d0;
+            font-size: 12px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+            .secondary-button:hover {
+                background: #192b40;
+            }
+
+        .authorized {
+            text-align: center;
+            margin-top: 30px;
+            color: #78899d;
+            font-size: 9px;
+            letter-spacing: 2px;
+        }
+
+        .access-language {
+            position: fixed;
+            top: 18px;
+            right: 20px;
+            z-index: 5;
+            border: 1px solid #536174;
+            border-radius: 9px;
+            background: #152438;
+            color: #e5c783;
+            padding: 9px 14px;
+            cursor: pointer;
+            font: 700 12px Inter,Arial,sans-serif;
+        }
+
+        html[dir="rtl"] body {
+            direction: rtl;
+            font-family: "IBM Plex Sans Arabic",Inter,Arial,sans-serif;
+        }
+
+        html[dir="rtl"] .access-container {
+            direction: rtl;
+        }
+
+        html[dir="rtl"] .left-panel,
+        html[dir="rtl"] .right-panel {
+            text-align: right;
+        }
+
+        html[dir="rtl"] .description {
+            text-align: right;
+        }
+
+        html[dir="rtl"] .access-language {
+            right: auto;
+            left: 20px;
+        }
+
+        @@media(max-width: 850px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .access-container {
+                grid-template-columns: 1fr;
+            }
+
+            .left-panel {
+                min-height: 390px;
+                padding: 35px;
+            }
+
+            .right-panel {
+                padding: 40px 30px;
+                min-height: 380px;
+            }
+
+            .headline {
+                font-size: 48px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <button class="access-language"
+            type="button"
+            data-language-toggle
+            aria-label="Switch language"
+            title="Switch language">
+        عربي
+    </button>
+
+    <main class="access-container">
+
+        <section class="left-panel">
+
+            <div class="brand">
+                NEXORA
+                <small>MALL</small>
+            </div>
+
+            <div>
+
+                <div class="eyebrow">
+                    SECURE MANAGEMENT PLATFORM
+                </div>
+
+                <h1 class="headline">
+                    Security
+                    <br />
+                    <span>First.</span>
+                </h1>
+
+                <p class="description">
+                    Your workspace is protected.
+                    Access is granted according to your
+                    assigned account permissions.
+                </p>
+
+            </div>
+
+            <div class="left-footer">
+                NEXORA MALL &nbsp; • &nbsp; SECURE ACCESS
+            </div>
+
+        </section>
+
+        <section class="right-panel">
+
+            <div class="error-code">
+                403 • ACCESS DENIED
+            </div>
+
+            <h2>Access Restricted</h2>
+
+            <p>
+                Sorry, you don't have permission to access this page.
+                Please return to your authorized workspace.
+            </p>
+
+            <a href="@dashboardUrl" class="primary-button">
+                @dashboardLabel
+            </a>
+
+            @if (isAuthenticated)
+            {
+                <form method="post" action="/Logout">
+
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit" class="secondary-button">
+                        Sign Out
+                    </button>
+
+                </form>
+            }
+
+            <div class="authorized">
+                AUTHORIZED USERS ONLY
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="~/js/nexora-language.js"
+            asp-append-version="true"></script>
+
+</body>
+
+</html>

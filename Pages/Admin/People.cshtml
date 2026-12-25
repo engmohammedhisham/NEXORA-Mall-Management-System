@@ -1,0 +1,353 @@
+@page
+@model Mall_Mangement_System.Pages.Admin.PeopleModel
+
+@{
+    ViewData["Title"] = "Users & Technicians";
+}
+
+<div class="page-header">
+    <div>
+        <span class="page-kicker">MALL OPERATIONS</span>
+        <h1>Users & Technicians</h1>
+        <p>Manage application accounts and the maintenance team.</p>
+    </div>
+    <div class="page-actions">
+        <button class="btn" type="button" data-print>Print Directory</button>
+        <button class="btn" type="button" data-toggle-panel="userFormPanel">＋ Add User</button>
+        <button class="btn btn-primary" type="button" data-toggle-panel="technicianFormPanel">＋ Add Technician</button>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] is string success)
+{
+    <div class="demo-banner" style="margin-bottom:18px;">
+        <span class="demo-banner-icon">✓</span>
+        <span>@success</span>
+    </div>
+}
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="demo-banner">
+    <span class="demo-banner-icon">i</span>
+    <span><strong>Live database:</strong> Changes are saved directly to MallManagementDB.</span>
+</div>
+
+<section class="panel" id="userFormPanel" style="margin-top:18px;" hidden="@(!Model.ShowUserForm)">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">USER MANAGEMENT</span>
+            <h2>Add New User</h2>
+        </div>
+    </div>
+
+    <form method="post" asp-page-handler="AddUser">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="form-grid">
+            <div class="form-field">
+                <label asp-for="Input.FullName">Full Name</label>
+                <input asp-for="Input.FullName" required maxlength="100" />
+                <span asp-validation-for="Input.FullName" class="text-danger"></span>
+            </div>
+            <div class="form-field">
+                <label asp-for="Input.Email">Email</label>
+                <input asp-for="Input.Email" type="email" required />
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+            <div class="form-field">
+                <label asp-for="Input.Password">Password</label>
+                <input asp-for="Input.Password" type="password" minlength="8" required />
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+            <div class="form-field">
+                <label asp-for="Input.Role">Role</label>
+                <select asp-for="Input.Role">
+                    <option value="Store Manager/Tenant">Store Manager / Tenant</option>
+                    <option value="Mall Administrator">Mall Administrator</option>
+                </select>
+            </div>
+            <div class="form-field">
+                <label asp-for="Input.Phone">Phone</label>
+                <input asp-for="Input.Phone" maxlength="20" />
+            </div>
+            <div class="form-field">
+                <label asp-for="Input.Status">Status</label>
+                <select asp-for="Input.Status">
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-actions" style="margin-top:18px;">
+            <button class="btn btn-primary" type="submit">Save User</button>
+            <button class="btn" type="button" data-toggle-panel="userFormPanel">Cancel</button>
+        </div>
+    </form>
+</section>
+
+<section class="panel" id="editUserFormPanel" style="margin-top:18px;" hidden="@(!Model.ShowEditUserForm)">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">USER MANAGEMENT</span>
+            <h2>Edit User</h2>
+        </div>
+    </div>
+
+    <form method="post" asp-page-handler="UpdateUser">
+        <input type="hidden" asp-for="UserEditInput.UserId" />
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="form-grid">
+            <div class="form-field">
+                <label asp-for="UserEditInput.FullName">Full Name</label>
+                <input asp-for="UserEditInput.FullName" required maxlength="100" />
+                <span asp-validation-for="UserEditInput.FullName" class="text-danger"></span>
+            </div>
+            <div class="form-field">
+                <label asp-for="UserEditInput.Email">Email</label>
+                <input asp-for="UserEditInput.Email" type="email" required />
+                <span asp-validation-for="UserEditInput.Email" class="text-danger"></span>
+            </div>
+            <div class="form-field">
+                <label asp-for="UserEditInput.Role">Role</label>
+                <select asp-for="UserEditInput.Role">
+                    <option value="Store Manager/Tenant">Store Manager / Tenant</option>
+                    <option value="Mall Administrator">Mall Administrator</option>
+                </select>
+            </div>
+            <div class="form-field">
+                <label asp-for="UserEditInput.Phone">Phone</label>
+                <input asp-for="UserEditInput.Phone" maxlength="20" />
+            </div>
+            <div class="form-field">
+                <label asp-for="UserEditInput.Status">Account Status</label>
+                <select asp-for="UserEditInput.Status">
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-actions" style="margin-top:18px;">
+            <button class="btn btn-primary" type="submit">Update User</button>
+            <a class="btn" asp-page="/Admin/People">Cancel</a>
+        </div>
+    </form>
+</section>
+
+<section class="panel" id="technicianFormPanel" style="margin-top:18px;" hidden="@(!Model.ShowTechnicianForm)">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">SERVICE TEAM</span>
+            <h2>Add New Technician</h2>
+        </div>
+    </div>
+
+    <form method="post" asp-page-handler="AddTechnician">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="form-grid">
+            <div class="form-field">
+                <label asp-for="TechnicianInput.FullName">Full Name</label>
+                <input asp-for="TechnicianInput.FullName" required maxlength="100" />
+                <span asp-validation-for="TechnicianInput.FullName" class="text-danger"></span>
+            </div>
+            <div class="form-field">
+                <label asp-for="TechnicianInput.Phone">Phone</label>
+                <input asp-for="TechnicianInput.Phone" maxlength="20" />
+            </div>
+            <div class="form-field">
+                <label asp-for="TechnicianInput.Specialization">Specialization</label>
+                <input asp-for="TechnicianInput.Specialization" required maxlength="60" />
+                <span asp-validation-for="TechnicianInput.Specialization" class="text-danger"></span>
+            </div>
+            <div class="form-field">
+                <label asp-for="TechnicianInput.Status">Status</label>
+                <select asp-for="TechnicianInput.Status">
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-actions" style="margin-top:18px;">
+            <button class="btn btn-primary" type="submit">Save Technician</button>
+            <button class="btn" type="button" data-toggle-panel="technicianFormPanel">Cancel</button>
+        </div>
+    </form>
+</section>
+
+<section class="panel" id="editTechnicianFormPanel" style="margin-top:18px;" hidden="@(!Model.ShowEditTechnicianForm)">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">SERVICE TEAM</span>
+            <h2>Edit Technician</h2>
+        </div>
+    </div>
+
+    <form method="post" asp-page-handler="UpdateTechnician">
+        <input type="hidden" asp-for="TechnicianEditInput.TechnicianId" />
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="form-grid">
+            <div class="form-field">
+                <label asp-for="TechnicianEditInput.FullName">Full Name</label>
+                <input asp-for="TechnicianEditInput.FullName" required maxlength="100" />
+                <span asp-validation-for="TechnicianEditInput.FullName" class="text-danger"></span>
+            </div>
+            <div class="form-field">
+                <label asp-for="TechnicianEditInput.Phone">Phone</label>
+                <input asp-for="TechnicianEditInput.Phone" maxlength="20" />
+            </div>
+            <div class="form-field">
+                <label asp-for="TechnicianEditInput.Specialization">Specialization</label>
+                <input asp-for="TechnicianEditInput.Specialization" required maxlength="60" />
+                <span asp-validation-for="TechnicianEditInput.Specialization" class="text-danger"></span>
+            </div>
+            <div class="form-field">
+                <label asp-for="TechnicianEditInput.Status">Status</label>
+                <select asp-for="TechnicianEditInput.Status">
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-actions" style="margin-top:18px;">
+            <button class="btn btn-primary" type="submit">Update Technician</button>
+            <a class="btn" asp-page="/Admin/People">Cancel</a>
+        </div>
+    </form>
+</section>
+
+<div class="metric-grid" style="margin-top:18px;">
+    <article class="metric-card">
+        <div class="metric-card-top"><span>Application Users</span><span class="metric-icon">♙</span></div>
+        <strong class="metric-value">@Model.Users.Count</strong>
+        <small class="metric-caption">Registered accounts</small>
+    </article>
+    <article class="metric-card">
+        <div class="metric-card-top"><span>Technicians</span><span class="metric-icon">⚙</span></div>
+        <strong class="metric-value">@Model.Technicians.Count</strong>
+        <small class="metric-caption">Maintenance team</small>
+    </article>
+    <article class="metric-card">
+        <div class="metric-card-top"><span>Active Users</span><span class="metric-icon">✓</span></div>
+        <strong class="metric-value">@Model.Users.Count(x => x.Status == "Active")</strong>
+        <small class="metric-caption">Enabled accounts</small>
+    </article>
+    <article class="metric-card">
+        <div class="metric-card-top"><span>Specializations</span><span class="metric-icon">⌘</span></div>
+        <strong class="metric-value">@Model.Technicians.Select(x => x.Specialization).Distinct().Count()</strong>
+        <small class="metric-caption">Technical service areas</small>
+    </article>
+</div>
+
+<section class="panel" style="margin-top:18px;">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">USER DIRECTORY</span>
+            <h2>System Users</h2>
+        </div>
+        <span class="panel-subtitle">@Model.Users.Count records</span>
+    </div>
+
+    <div class="filter-bar">
+        <select class="filter-control" data-table-filter data-target="usersTable" data-column="3">
+            <option value="">All roles</option>
+            <option value="Mall Administrator">Mall Administrator</option>
+            <option value="Store Manager/Tenant">Store Manager/Tenant</option>
+        </select>
+        <select class="filter-control" data-table-filter data-target="usersTable" data-column="5">
+            <option value="">All statuses</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+        </select>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table" id="usersTable" data-search-table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Phone</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model.Users)
+                {
+                    <tr>
+                        <td>@user.UserId</td>
+                        <td><strong>@user.FullName</strong></td>
+                        <td>@user.Email</td>
+                        <td>@user.Role</td>
+                        <td>@user.Phone</td>
+                        <td><span class="status-pill status-@user.Status.ToLowerInvariant()">@user.Status</span></td>
+                        <td>
+                            <a class="btn btn-soft btn-sm"
+                               asp-page="/Admin/People"
+                               asp-route-editUserId="@user.UserId">Edit</a>
+                        </td>
+                    </tr>
+                }
+                @if (Model.Users.Count == 0)
+                {
+                    <tr><td colspan="7">No users found.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel" style="margin-top:18px;">
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">SERVICE TEAM</span>
+            <h2>Technician Directory</h2>
+        </div>
+        <span class="panel-subtitle">@Model.Technicians.Count records</span>
+    </div>
+
+    <div class="filter-bar">
+        <select class="filter-control" data-table-filter data-target="techniciansTable" data-column="4">
+            <option value="">All statuses</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+        </select>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table" id="techniciansTable" data-search-table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>Phone</th>
+                    <th>Specialization</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var technician in Model.Technicians)
+                {
+                    <tr>
+                        <td>@technician.TechnicianId</td>
+                        <td><strong>@technician.FullName</strong></td>
+                        <td>@technician.Phone</td>
+                        <td>@technician.Specialization</td>
+                        <td><span class="status-pill status-@technician.Status.ToLowerInvariant()">@technician.Status</span></td>
+                        <td>
+                            <a class="btn btn-soft btn-sm"
+                               asp-page="/Admin/People"
+                               asp-route-editTechnicianId="@technician.TechnicianId">Edit</a>
+                        </td>
+                    </tr>
+                }
+                @if (Model.Technicians.Count == 0)
+                {
+                    <tr><td colspan="6">No technicians found.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

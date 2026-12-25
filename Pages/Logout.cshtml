@@ -1,0 +1,18 @@
+﻿@page
+@model Mall_Mangement_System.Pages.LogoutModel
+@{
+    ViewData["Title"] = "Sign Out";
+}
+<div class="auth-content">
+    <span class="page-kicker">NEXORA MALL</span>
+    <h2>Sign Out</h2>
+    <p>Are you sure you want to sign out of your account?</p>
+    <form method="post">
+        <button type="submit" class="btn btn-primary auth-button">
+            Sign Out
+        </button>
+        <a asp-page="@Model.CancelPage" class="auth-back">
+            Cancel
+        </a>
+    </form>
+</div>

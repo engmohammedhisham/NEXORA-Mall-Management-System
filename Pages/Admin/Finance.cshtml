@@ -1,0 +1,592 @@
+@page
+@model Mall_Mangement_System.Pages.Admin.FinanceModel
+
+@{
+    ViewData["Title"] = "Finance & Payments";
+}
+
+<style>
+    .finance-action-panel {
+        margin-bottom: 16px;
+    }
+
+        .finance-action-panel > summary {
+            cursor: pointer;
+            list-style: none;
+        }
+
+            .finance-action-panel > summary::-webkit-details-marker {
+                display: none;
+            }
+
+    .finance-form-content {
+        padding: 18px 20px;
+    }
+
+    .finance-summary {
+        cursor: pointer;
+    }
+
+    .finance-empty {
+        padding: 18px;
+        text-align: center;
+        opacity: .75;
+    }
+</style>
+
+<div class="page-header">
+    <div>
+        <span class="page-kicker">FINANCIAL MANAGEMENT</span>
+        <h1>Finance Center</h1>
+        <p>Manage invoices, payments, outstanding balances and utility readings.</p>
+    </div>
+
+    <div class="page-actions">
+        <button class="btn" type="button" data-print>
+            Print Finance Report
+        </button>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] is string success)
+{
+    <div class="demo-banner" style="margin-bottom:18px;">
+        <span class="demo-banner-icon">✓</span>
+        <span>@success</span>
+    </div>
+}
+<div class="metric-grid">
+
+    <article class="metric-card">
+        <div class="metric-card-top">
+            <span>Total Invoices</span>
+            <span class="metric-icon">▧</span>
+        </div>
+        <strong class="metric-value">@Model.Invoices.Count</strong>
+        <small class="metric-caption">Registered invoices</small>
+    </article>
+
+    <article class="metric-card">
+        <div class="metric-card-top">
+            <span>Total Collected</span>
+            <span class="metric-icon">＄</span>
+        </div>
+        <strong class="metric-value">
+            EGP @Model.TotalCollected.ToString("N0")
+        </strong>
+        <small class="metric-caption">Completed payments</small>
+    </article>
+
+    <article class="metric-card">
+        <div class="metric-card-top">
+            <span>Outstanding</span>
+            <span class="metric-icon">◷</span>
+        </div>
+        <strong class="metric-value">
+            EGP @Model.OutstandingAmount.ToString("N0")
+        </strong>
+        <small class="metric-caption">Remaining balances</small>
+    </article>
+
+    <article class="metric-card">
+        <div class="metric-card-top">
+            <span>Overdue Amount</span>
+            <span class="metric-icon">!</span>
+        </div>
+        <strong class="metric-value">
+            EGP @Model.OverdueAmount.ToString("N0")
+        </strong>
+        <small class="metric-caption">
+            @Model.PendingInvoiceCount unpaid invoices
+        </small>
+    </article>
+
+</div>
+
+
+
+<details class="panel finance-action-panel"
+         id="invoiceFormPanel"
+         open="@(Model.ShowInvoiceForm ? "open" : null)">
+
+    <summary class="panel-heading finance-summary">
+        <div>
+            <span class="section-eyebrow">BILLING MANAGEMENT</span>
+            <h2>＋ Generate Rent Invoice</h2>
+        </div>
+        <span class="panel-subtitle">Open / Close</span>
+    </summary>
+
+    <div class="finance-form-content">
+
+        <form method="post" asp-page-handler="GenerateInvoice">
+
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="form-grid">
+
+                <div class="form-field">
+                    <label asp-for="InvoiceInput.LeaseId">Lease Contract</label>
+
+                    <select asp-for="InvoiceInput.LeaseId" required>
+                        <option value="0">Select Active Lease</option>
+
+                        @foreach (var lease in Model.ActiveLeases)
+                        {
+                            <option value="@lease.LeaseId">
+                                @lease.Label
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="InvoiceInput.BillingMonth">Billing Month</label>
+                    <input asp-for="InvoiceInput.BillingMonth"
+                           type="date" required />
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="InvoiceInput.UtilityAmount">
+                        Utility Amount (EGP)
+                    </label>
+
+                    <input asp-for="InvoiceInput.UtilityAmount"
+                           type="number" min="0" step="0.01" required />
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="InvoiceInput.DueDate">Due Date</label>
+                    <input asp-for="InvoiceInput.DueDate"
+                           type="date" required />
+                </div>
+
+            </div>
+
+            <div class="form-actions" style="margin-top:18px;">
+                <button type="submit" class="btn btn-primary">
+                    Generate Invoice
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</details>
+
+
+<details class="panel finance-action-panel"
+         id="paymentFormPanel"
+         open="@(Model.ShowPaymentForm ? "open" : null)">
+
+    <summary class="panel-heading finance-summary">
+        <div>
+            <span class="section-eyebrow">PAYMENT MANAGEMENT</span>
+            <h2>＋ Record Payment</h2>
+        </div>
+        <span class="panel-subtitle">Open / Close</span>
+    </summary>
+
+    <div class="finance-form-content">
+
+        @if (Model.PaymentInvoiceOptions.Count == 0)
+        {
+            <div class="finance-empty">
+                No outstanding invoices are available for payment.
+            </div>
+        }
+        else
+        {
+            <form method="post" asp-page-handler="RecordPayment">
+
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                <div class="form-grid">
+
+                    <div class="form-field">
+                        <label asp-for="PaymentInput.InvoiceId">Invoice</label>
+
+                        <select asp-for="PaymentInput.InvoiceId" required>
+                            <option value="0">Select Invoice</option>
+
+                            @foreach (var invoice in Model.PaymentInvoiceOptions)
+                            {
+                                <option value="@invoice.InvoiceId">
+                                    @invoice.Label
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label asp-for="PaymentInput.Amount">
+                            Payment Amount (EGP)
+                        </label>
+
+                        <input asp-for="PaymentInput.Amount"
+                               type="number" min="0.01"
+                               step="0.01" required />
+                    </div>
+
+                    <div class="form-field">
+                        <label asp-for="PaymentInput.PaymentDate">
+                            Payment Date
+                        </label>
+
+                        <input asp-for="PaymentInput.PaymentDate"
+                               type="date" required />
+                    </div>
+
+                    <div class="form-field">
+                        <label asp-for="PaymentInput.PaymentMethod">
+                            Payment Method
+                        </label>
+
+                        <select asp-for="PaymentInput.PaymentMethod" required>
+                            <option value="Cash">Cash</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                            <option value="Credit Card">Credit Card</option>
+                            <option value="Cheque">Cheque</option>
+                            <option value="Mobile Wallet">Mobile Wallet</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label asp-for="PaymentInput.TransactionReference">
+                            Transaction Reference (Optional)
+                        </label>
+
+                        <input asp-for="PaymentInput.TransactionReference"
+                               type="text" maxlength="50" />
+                    </div>
+
+                </div>
+
+                <div class="form-actions" style="margin-top:18px;">
+                    <button type="submit" class="btn btn-primary">
+                        Confirm Payment
+                    </button>
+                </div>
+
+            </form>
+        }
+
+    </div>
+</details>
+
+
+<details class="panel finance-action-panel"
+         id="readingFormPanel"
+         open="@(Model.ShowReadingForm ? "open" : null)">
+
+    <summary class="panel-heading finance-summary">
+        <div>
+            <span class="section-eyebrow">METER MANAGEMENT</span>
+            <h2>＋ Add Utility Reading</h2>
+        </div>
+        <span class="panel-subtitle">Open / Close</span>
+    </summary>
+
+    <div class="finance-form-content">
+
+        @if (Model.ReadingInvoiceOptions.Count == 0)
+        {
+            <div class="finance-empty">
+                Generate an invoice before adding utility readings.
+            </div>
+        }
+        else
+        {
+            <form method="post" asp-page-handler="AddUtilityReading">
+
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                <div class="form-grid">
+
+                    <div class="form-field">
+                        <label asp-for="UtilityInput.InvoiceId">Invoice</label>
+
+                        <select asp-for="UtilityInput.InvoiceId" required>
+                            <option value="0">Select Invoice</option>
+
+                            @foreach (var invoice in Model.ReadingInvoiceOptions)
+                            {
+                                <option value="@invoice.InvoiceId">
+                                    @invoice.Label
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label asp-for="UtilityInput.UtilityType">
+                            Utility Type
+                        </label>
+
+                        <select asp-for="UtilityInput.UtilityType">
+                            <option value="Electricity">Electricity</option>
+                            <option value="Water">Water</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label asp-for="UtilityInput.PreviousReading">
+                            Previous Reading
+                        </label>
+
+                        <input asp-for="UtilityInput.PreviousReading"
+                               type="number" min="0"
+                               step="0.01" required />
+                    </div>
+
+                    <div class="form-field">
+                        <label asp-for="UtilityInput.CurrentReading">
+                            Current Reading
+                        </label>
+
+                        <input asp-for="UtilityInput.CurrentReading"
+                               type="number" min="0"
+                               step="0.01" required />
+                    </div>
+
+                    <div class="form-field">
+                        <label asp-for="UtilityInput.ReadingDate">
+                            Reading Date
+                        </label>
+
+                        <input asp-for="UtilityInput.ReadingDate"
+                               type="date" required />
+                    </div>
+
+                </div>
+
+                <div class="form-actions" style="margin-top:18px;">
+                    <button type="submit" class="btn btn-primary">
+                        Save Reading
+                    </button>
+                </div>
+
+            </form>
+        }
+
+    </div>
+</details>
+
+<!-- INVOICE REGISTER -->
+
+<section class="panel" style="margin-top:18px;">
+
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">BILLING</span>
+            <h2>Rent Invoices</h2>
+        </div>
+
+        <span class="panel-subtitle">
+            @Model.Invoices.Count records
+        </span>
+    </div>
+
+    <div class="filter-bar">
+        <select class="filter-control"
+                data-table-filter
+                data-target="invoicesTable"
+                data-column="10">
+
+            <option value="">All statuses</option>
+            <option value="Paid">Paid</option>
+            <option value="Partially Paid">Partially Paid</option>
+            <option value="Unpaid">Unpaid</option>
+            <option value="Overdue">Overdue</option>
+
+        </select>
+    </div>
+
+    <div class="table-wrap">
+
+        <table class="data-table"
+               id="invoicesTable"
+               data-search-table>
+
+            <thead>
+                <tr>
+                    <th>Invoice</th>
+                    <th>Tenant</th>
+                    <th>Unit</th>
+                    <th>Billing Month</th>
+                    <th>Rent</th>
+                    <th>Utilities</th>
+                    <th>Total</th>
+                    <th>Paid</th>
+                    <th>Balance</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var invoice in Model.Invoices)
+                {
+                    var statusClass = invoice.Status
+                        .ToLowerInvariant().Replace(" ", "-");
+
+                    <tr>
+                        <td>#@invoice.InvoiceId</td>
+                        <td><strong>@invoice.TenantName</strong></td>
+                        <td>@invoice.UnitNumber</td>
+                        <td>@invoice.BillingMonth</td>
+                        <td>EGP @invoice.RentAmount.ToString("N2")</td>
+                        <td>EGP @invoice.UtilityAmount.ToString("N2")</td>
+                        <td><strong>EGP @invoice.TotalAmount.ToString("N2")</strong></td>
+                        <td>EGP @invoice.PaidAmount.ToString("N2")</td>
+                        <td><strong>EGP @invoice.Balance.ToString("N2")</strong></td>
+                        <td>@invoice.DueDate</td>
+
+                        <td>
+                            <span class="status-pill status-@statusClass">
+                                @invoice.Status
+                            </span>
+                        </td>
+                    </tr>
+                }
+
+                @if (Model.Invoices.Count == 0)
+                {
+                    <tr>
+                        <td colspan="11">No invoices found.</td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- PAYMENT REGISTER -->
+
+<section class="panel" style="margin-top:18px;">
+
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">COLLECTIONS</span>
+            <h2>Payment Records</h2>
+        </div>
+
+        <span class="panel-subtitle">
+            @Model.Payments.Count records
+        </span>
+    </div>
+
+    <div class="table-wrap">
+
+        <table class="data-table" id="paymentsTable" data-search-table>
+
+            <thead>
+                <tr>
+                    <th>Payment ID</th>
+                    <th>Invoice</th>
+                    <th>Tenant</th>
+                    <th>Unit</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Method</th>
+                    <th>Reference</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var payment in Model.Payments)
+                {
+                    <tr>
+                        <td>@payment.PaymentId</td>
+                        <td>#@payment.InvoiceId</td>
+                        <td>@payment.TenantName</td>
+                        <td>@payment.UnitNumber</td>
+                        <td>@payment.PaymentDate</td>
+                        <td><strong>EGP @payment.Amount.ToString("N2")</strong></td>
+                        <td>@payment.PaymentMethod</td>
+                        <td>@payment.TransactionReference</td>
+                        <td>
+                            <span class="status-pill status-completed">
+                                @payment.PaymentStatus
+                            </span>
+                        </td>
+                    </tr>
+                }
+
+                @if (Model.Payments.Count == 0)
+                {
+                    <tr>
+                        <td colspan="9">No payments found.</td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- UTILITY READINGS -->
+
+<section class="panel" style="margin-top:18px;">
+
+    <div class="panel-heading">
+        <div>
+            <span class="section-eyebrow">METER MANAGEMENT</span>
+            <h2>Utility Readings</h2>
+        </div>
+
+        <span class="panel-subtitle">
+            @Model.UtilityReadings.Count records
+        </span>
+    </div>
+
+    <div class="table-wrap">
+
+        <table class="data-table" id="utilityTable" data-search-table>
+
+            <thead>
+                <tr>
+                    <th>Reading ID</th>
+                    <th>Invoice</th>
+                    <th>Tenant</th>
+                    <th>Unit</th>
+                    <th>Type</th>
+                    <th>Previous</th>
+                    <th>Current</th>
+                    <th>Consumption</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var reading in Model.UtilityReadings)
+                {
+                    <tr>
+                        <td>@reading.ReadingId</td>
+                        <td>#@reading.InvoiceId</td>
+                        <td>@reading.TenantName</td>
+                        <td>@reading.UnitNumber</td>
+                        <td>@reading.UtilityType</td>
+                        <td>@reading.PreviousReading.ToString("N2")</td>
+                        <td>@reading.CurrentReading.ToString("N2")</td>
+                        <td><strong>@reading.Consumption.ToString("N2")</strong></td>
+                        <td>@reading.ReadingDate</td>
+                    </tr>
+                }
+
+                @if (Model.UtilityReadings.Count == 0)
+                {
+                    <tr>
+                        <td colspan="9">No utility readings found.</td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+    </div>
+</section>

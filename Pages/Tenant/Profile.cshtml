@@ -1,0 +1,97 @@
+﻿@page
+@model Mall_Mangement_System.Pages.Tenant.ProfileModel
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="page-header">
+    <div>
+        <span class="page-kicker">TENANT PORTAL / MY ACCOUNT</span>
+        <h1>My Profile</h1>
+        <p>Manage your personal contact information.</p>
+    </div>
+</div>
+
+<div class="demo-banner">
+    <span class="demo-banner-icon">i</span>
+    <span>You can update your name, email and phone number. Your role and account status are managed by mall administration.</span>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.SuccessMessage))
+{
+    <div class="demo-banner" style="margin-bottom:18px">
+        ✓ @Model.SuccessMessage
+    </div>
+}
+
+<div class="content-grid content-grid-wide">
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <span class="section-eyebrow">PERSONAL INFORMATION</span>
+                <h2>Contact Details</h2>
+            </div>
+        </div>
+
+        <form method="post" asp-page-handler="Save">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-grid">
+                <div class="form-field">
+                    <label asp-for="Input.FullName">Full Name</label>
+                    <input asp-for="Input.FullName" autocomplete="name" />
+                    <span asp-validation-for="Input.FullName" class="text-danger"></span>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="Input.Email">Email Address</label>
+                    <input asp-for="Input.Email" type="email" autocomplete="email" />
+                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="Input.Phone">Phone Number</label>
+                    <input asp-for="Input.Phone" type="tel" autocomplete="tel" />
+                    <span asp-validation-for="Input.Phone" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Save Changes</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <span class="section-eyebrow">ACCOUNT STATUS</span>
+                <h2>Account Information</h2>
+            </div>
+        </div>
+
+        <div class="info-list">
+            <div class="info-row">
+                <span>Tenant ID</span>
+                <strong>#@Model.Profile.UserId</strong>
+            </div>
+            <div class="info-row">
+                <span>Account Role</span>
+                <strong>@Model.Profile.Role</strong>
+            </div>
+            <div class="info-row">
+                <span>Account Status</span>
+                <strong>@Model.Profile.Status</strong>
+            </div>
+        </div>
+
+        <p class="panel-subtitle" style="margin-top:18px;line-height:1.7">
+            Contact mall management for account permissions or password recovery.
+        </p>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
